@@ -1,0 +1,8 @@
+# Tiny Treats - Homely House Set — 许可证记录
+包名：Tiny Treats - Homely House Set
+作者：TinyTreats (by Quaternius)
+来源URL：https://github.com/TinyTreats-Game-Assets/Tiny-Treats-Homely-House-1.0
+许可证：CC0 1.0 Universal | LICENSE.txt在仓库根目录
+商用：允许 | 修改：允许 | 署名：不需要
+验证：README明确声明"Free for personal and commercial use, no attribution required. (CC0 Licensed)"
+访问日期：2026-06-22

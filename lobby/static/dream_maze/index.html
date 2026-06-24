@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>幻境迷宫</title>
+  <link rel="stylesheet" href="/static/dream_maze/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/static/vendor/three/three.module.min.js",
+      "three/addons/": "/static/vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="dream-maze-app" data-ready="false" data-complete="false">
+    <div id="scene" aria-label="Three.js 幻境迷宫游戏画面"></div>
+
+    <header class="hud-panel title-panel">
+      <p class="eyebrow">PHASE 6 · DREAM MAZE MVP</p>
+      <h1><span id="dream-character-name">Aria</span> 的幻境回廊</h1>
+      <p>沿悬浮路径抵达远端旗帜。掉头并不可怕，踏入虚空才有点尴尬。</p>
+    </header>
+
+    <aside class="hud-panel status-panel" aria-live="polite">
+      <span id="asset-status">正在加载低模资产…</span>
+      <strong id="player-status">角色 · 起点</strong>
+      <span id="goal-status">目标：未抵达</span>
+      <div class="coin-counter">
+        <span class="coin-icon">●</span>
+        <span id="coin-count">0</span>
+      </div>
+    </aside>
+
+    <section class="camera-controls" aria-label="镜头控制">
+      <button type="button" id="rotate-left" title="向左旋转镜头（Q）">↺</button>
+      <button type="button" id="reset-camera" title="重置镜头">◇</button>
+      <button type="button" id="rotate-right" title="向右旋转镜头（E）">↻</button>
+    </section>
+
+    <section class="move-controls" aria-label="角色移动">
+      <button type="button" data-move="N" aria-label="向北移动">↑</button>
+      <button type="button" data-move="W" aria-label="向西移动">←</button>
+      <button type="button" data-move="S" aria-label="向南移动">↓</button>
+      <button type="button" data-move="E" aria-label="向东移动">→</button>
+    </section>
+
+    <div id="victory" class="victory" hidden>
+      <div>
+        <span>✦</span>
+        <h2>幻境路径已连通</h2>
+        <p><span id="victory-character-name">角色</span> 已抵达终点。</p>
+        <button id="restart" type="button">再走一次</button>
+      </div>
+    </div>
+
+    <footer>WASD / 方向键移动 · Q/E 旋转视角 · 鼠标拖拽查看</footer>
+  </main>
+  <script type="module" src="/static/dream_maze/dream_maze.js"></script>
+</body>
+</html>

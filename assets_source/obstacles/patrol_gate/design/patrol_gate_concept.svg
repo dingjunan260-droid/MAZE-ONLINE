@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 520">
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e8c7a"/><stop offset="100%" stop-color="#7a6b5d"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c49a4a"/><stop offset="50%" stop-color="#a07830"/>
+      <stop offset="100%" stop-color="#7a5a20"/>
+    </linearGradient>
+    <linearGradient id="cyanCore" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#00f0ff"/><stop offset="50%" stop-color="#00c8e0"/>
+      <stop offset="100%" stop-color="#008899"/>
+    </linearGradient>
+    <radialGradient id="glowIdle" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#4ecdc4" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#4ecdc4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWarning" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#f5c842" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f5a742" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMoving" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#f06060" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#e04040" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlocked" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#8b7355" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#6b5b45" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="520" fill="#faf7f0" rx="8"/>
+
+  <!-- Title -->
+  <text x="340" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#4a3728">Patrol Gate · Concept Design Board</text>
+  <text x="340" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#8b7355">Obstacle #01 — 巡逻石门  |  Ancient Stone · Bronze Frame · Cyan Energy Core</text>
+  <line x1="40" y1="64" x2="640" y2="64" stroke="#d4c5b2" stroke-width="1"/>
+
+  <!-- ====== STATE 1: IDLE ====== -->
+  <text x="50" y="84" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#4a3728">State 1 — Idle</text>
+  <text x="50" y="98" font-family="system-ui,sans-serif" font-size="10" fill="#8b7355">静止巡逻，核心呼吸</text>
+
+  <g transform="translate(50, 108)">
+    <!-- floor shadow -->
+    <ellipse cx="120" cy="145" rx="80" ry="12" fill="#d4c5b2" opacity="0.4"/>
+    <!-- gate pillars -->
+    <rect x="60" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+    <rect x="160" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+    <!-- bronze lintel -->
+    <rect x="55" y="15" width="130" height="16" rx="3" fill="url(#bronze)" stroke="#7a5a20" stroke-width="1"/>
+    <!-- cyan energy core -->
+    <circle cx="120" cy="80" r="18" fill="url(#glowIdle)"/>
+    <circle cx="120" cy="80" r="8" fill="url(#cyanCore)" filter="url(#softglow)"/>
+    <circle cx="120" cy="80" r="4" fill="#00f0ff" opacity="0.8"/>
+    <!-- energy ring -->
+    <circle cx="120" cy="80" r="14" fill="none" stroke="#4ecdc4" stroke-width="1" opacity="0.4"/>
+    <!-- patrol direction arrow (faint) -->
+    <line x1="120" y1="140" x2="120" y2="148" stroke="#8b7355" stroke-width="2" marker-end="url(#arrowH)"/>
+    <defs><marker id="arrowH" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#8b7355"/></marker>
+    </defs>
+  </g>
+
+  <!-- ====== STATE 2: WARNING ====== -->
+  <text x="340" y="84" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#4a3728">State 2 — Warning</text>
+  <text x="340" y="98" font-family="system-ui,sans-serif" font-size="10" fill="#8b7355">警告闪烁，即将移动</text>
+
+  <g transform="translate(340, 108)">
+    <ellipse cx="120" cy="145" rx="80" ry="12" fill="#d4c5b2" opacity="0.4"/>
+    <rect x="60" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+    <rect x="160" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+    <rect x="55" y="15" width="130" height="16" rx="3" fill="url(#bronze)" stroke="#7a5a20" stroke-width="1"/>
+    <!-- warning glow -->
+    <circle cx="120" cy="80" r="22" fill="url(#glowWarning)" opacity="0.8"/>
+    <circle cx="120" cy="80" r="8" fill="#f5c842" filter="url(#softglow)"/>
+    <circle cx="120" cy="80" r="4" fill="#fff" opacity="0.9"/>
+    <circle cx="120" cy="80" r="14" fill="none" stroke="#f5c842" stroke-width="1.5" opacity="0.6"/>
+    <!-- warning marks -->
+    <text x="120" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#d49830" font-weight="700">⚠ WARNING</text>
+  </g>
+
+  <!-- ====== STATE 3: MOVING ====== -->
+  <text x="50" y="258" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#4a3728">State 3 — Moving</text>
+  <text x="50" y="272" font-family="system-ui,sans-serif" font-size="10" fill="#8b7355">沿巡逻路径平移，红色尾迹</text>
+
+  <g transform="translate(50, 282)">
+    <ellipse cx="120" cy="145" rx="80" ry="12" fill="#d4c5b2" opacity="0.4"/>
+    <!-- gate shifted left (moving left) -->
+    <rect x="30" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+    <rect x="130" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+    <rect x="25" y="15" width="130" height="16" rx="3" fill="url(#bronze)" stroke="#7a5a20" stroke-width="1"/>
+    <!-- moving core -->
+    <circle cx="120" cy="80" r="18" fill="url(#glowMoving)" opacity="0.7"/>
+    <circle cx="120" cy="80" r="8" fill="#f06060" filter="url(#softglow)"/>
+    <circle cx="120" cy="80" r="4" fill="#fff" opacity="0.9"/>
+    <!-- motion trails -->
+    <line x1="150" y1="80" x2="240" y2="80" stroke="#f06060" stroke-width="2" opacity="0.15" stroke-dasharray="6,4"/>
+    <line x1="155" y1="80" x2="235" y2="80" stroke="#f06060" stroke-width="1" opacity="0.08" stroke-dasharray="4,6"/>
+    <!-- direction arrow -->
+    <polygon points="240,72 255,80 240,88" fill="#f06060" opacity="0.4"/>
+  </g>
+
+  <!-- ====== STATE 4: BLOCKED ====== -->
+  <text x="340" y="258" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#4a3728">State 4 — Blocked</text>
+  <text x="340" y="272" font-family="system-ui,sans-serif" font-size="10" fill="#8b7355">路径受阻，核心熄灭</text>
+
+  <g transform="translate(340, 282)">
+    <ellipse cx="120" cy="145" rx="80" ry="12" fill="#d4c5b2" opacity="0.4"/>
+    <rect x="60" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5" opacity="0.6"/>
+    <rect x="160" y="20" width="20" height="120" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5" opacity="0.6"/>
+    <rect x="55" y="15" width="130" height="16" rx="3" fill="url(#bronze)" stroke="#7a5a20" stroke-width="1" opacity="0.5"/>
+    <!-- blocked core -->
+    <circle cx="120" cy="80" r="18" fill="url(#glowBlocked)"/>
+    <circle cx="120" cy="80" r="8" fill="#8b7355" opacity="0.6"/>
+    <circle cx="120" cy="80" r="4" fill="#6b5b45" opacity="0.5"/>
+    <!-- X mark -->
+    <line x1="110" y1="70" x2="130" y2="90" stroke="#8b5b4d" stroke-width="2.5" opacity="0.7"/>
+    <line x1="130" y1="70" x2="110" y2="90" stroke="#8b5b4d" stroke-width="2.5" opacity="0.7"/>
+    <!-- wall blocking -->
+    <rect x="85" y="125" width="70" height="20" rx="2" fill="#8b7355" opacity="0.3"/>
+    <text x="120" y="139" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8" fill="#8b5b4d">BLOCKED</text>
+  </g>
+
+  <!-- ====== DESIGN SPECS ====== -->
+  <line x1="40" y1="440" x2="640" y2="440" stroke="#d4c5b2" stroke-width="1"/>
+
+  <text x="50" y="460" font-family="system-ui,sans-serif" font-size="11" font-weight="700" fill="#4a3728">Design Specs</text>
+  <text x="50" y="476" font-family="system-ui,sans-serif" font-size="10" fill="#8b7355">
+    Size: 64×128px cell footprint (2 maze cells wide × 1 tall)  ·  Art Style: Ancient Stone + Bronze + Cyan Energy
+  </text>
+  <text x="50" y="492" font-family="system-ui,sans-serif" font-size="10" fill="#8b7355">
+    Palette: Stone #9e8c7a / Bronze #c49a4a / Cyan #00f0ff / Idle-Glow #4ecdc4 / Warning #f5c842 / Moving #f06060 / Blocked #8b7355
+  </text>
+  <text x="50" y="508" font-family="system-ui,sans-serif" font-size="9" fill="#aaaaaa">
+    Source: Gemini (concept-approved)  ·  File: patrol_gate_concept.svg  ·  assets_source/obstacles/patrol_gate/design/
+  </text>
+</svg>

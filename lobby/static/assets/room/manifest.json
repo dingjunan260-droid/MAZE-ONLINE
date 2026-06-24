@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "source": "Ishtar Pixels cozy assets pack 1.0 / top-down-pack-2.png",
+  "license": "CC0-1.0",
+  "tile_size": [
+    16,
+    16
+  ],
+  "assets": {
+    "grass_detail": "grass_detail.png",
+    "soil_detail": "soil_detail.png",
+    "stone_detail": "stone_detail.png",
+    "tree_sun": "tree_sun.png",
+    "tree_ember": "tree_ember.png",
+    "garden_signpost": "garden_signpost.png"
+  }
+}

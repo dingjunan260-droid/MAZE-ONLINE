@@ -1,0 +1,27 @@
+# Game-icons.net Selected Icons — 许可证记录
+
+来源：https://game-icons.net
+许可证：Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+许可证URL：https://creativecommons.org/licenses/by/3.0/
+商用：允许 | 修改：允许 | 署名：必须
+
+## 署名格式
+"Icons by {author_name}. Available on https://game-icons.net"
+
+## 各图标作者署名
+| 图标 | 作者 | 署名 |
+|------|------|------|
+| cash | Delapouite | Icons by Delapouite. Available on https://game-icons.net |
+| star-swirl | Lorc | Icons by Lorc. Available on https://game-icons.net |
+| crystal-cluster | Lorc | Icons by Lorc. Available on https://game-icons.net |
+| key | Lorc | Icons by Lorc. Available on https://game-icons.net |
+| shield | sbed | Icons by sbed. Available on https://game-icons.net |
+| treasure-map | Delapouite | Icons by Delapouite. Available on https://game-icons.net |
+| portal | Lorc | Icons by Lorc. Available on https://game-icons.net |
+| compass | Delapouite | Icons by Delapouite. Available on https://game-icons.net |
+| wizard-face | Delapouite | Icons by Delapouite. Available on https://game-icons.net |
+| laurel-crown | Lorc | Icons by Lorc. Available on https://game-icons.net |
+| backpack | Delapouite | Icons by Delapouite. Available on https://game-icons.net |
+| hourglass | Lorc | Icons by Lorc. Available on https://game-icons.net |
+
+访问日期：2026-06-22

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>迷宫游戏大厅 — 数据结构综合实训</title>
+  <link rel="stylesheet" href="/static/style.css?v=new-characters-room-actions-3">
+</head>
+<body>
+
+<!-- ═══ 认证面板（未登录时显示）══════════════════════════════════════ -->
+<div id="auth-panel" class="auth-wrap">
+  <canvas id="auth-particles" class="auth-particles"></canvas>
+  <div class="auth-card">
+    <h1 class="logo">迷宫游戏大厅</h1>
+    <p class="logo-sub">数据结构综合实训 · 多人在线对战</p>
+
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">登&nbsp;&nbsp;录</button>
+      <button class="tab-btn"        onclick="switchTab('register')">注&nbsp;&nbsp;册</button>
+    </div>
+
+    <div id="tab-login" class="auth-form">
+      <input id="login-user" type="text"     placeholder="用户名" autocomplete="username">
+      <input id="login-pass" type="password" placeholder="密码"   autocomplete="current-password"
+             onkeydown="if(event.key==='Enter')doLogin()">
+      <button class="btn-primary" onclick="doLogin()">登&nbsp;录</button>
+    </div>
+
+    <div id="tab-register" class="auth-form" style="display:none">
+      <input id="reg-user" type="text"     placeholder="用户名（2 字符以上）" autocomplete="username">
+      <input id="reg-pass" type="password" placeholder="密码（4 字符以上）"   autocomplete="new-password"
+             onkeydown="if(event.key==='Enter')doRegister()">
+      <button class="btn-primary" onclick="doRegister()">注&nbsp;册</button>
+    </div>
+
+    <div class="auth-actions">
+      <button class="btn-sm btn-secondary" onclick="toggleLoginMusic()">🎵 音乐</button>
+    </div>
+
+    <div id="auth-msg" class="msg-box"></div>
+  </div>
+</div>
+
+<!-- ═══ 游戏大厅（登录后显示）════════════════════════════════════════ -->
+<div id="lobby-panel" style="display:none">
+
+  <header class="lobby-header">
+    <span class="header-title">迷宫游戏大厅</span>
+    <span class="header-user">
+      欢迎，<strong id="current-user-name"></strong>
+      &nbsp;&nbsp;
+      <span id="wallet-badge" class="wallet-badge">🪙 0</span>
+      <button class="btn-sm" onclick="showShop()">🛒 商店</button>
+      <button class="btn-sm" onclick="showInventory()">🎒 仓库</button>
+      <button class="btn-sm" onclick="showAchievements()">🏆 成就</button>
+      <button class="btn-sm" onclick="showSettings()">⚙️ 设置</button>
+      <button id="lobby-sidebar-toggle" class="btn-sm btn-secondary layout-toggle" onclick="toggleLobbySidebar()">隐藏侧栏</button>
+      <button class="btn-sm" onclick="doLogout()">退出登录</button>
+    </span>
+  </header>
+
+  <div class="lobby-grid">
+
+    <aside class="panel">
+      <div class="panel-section">
+        <h3 class="section-title">
+          在线用户
+          <span id="online-count" class="badge">0</span>
+        </h3>
+        <ul id="user-list" class="user-list"></ul>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="section-title">全球排行榜</h3>
+        <select id="lb-mode-filter" class="lb-filter-select" onchange="onLbFilterChange()">
+          <option value="">全部模式</option>
+          <option value="普通模式">普通模式</option>
+          <option value="黑暗模式">黑暗模式</option>
+          <option value="限时挑战">限时挑战</option>
+          <option value="黑暗+限时">黑暗+限时</option>
+        </select>
+        <table class="lb-table">
+          <thead>
+            <tr><th>#</th><th>用户名</th><th>最佳用时</th><th>局数</th></tr>
+          </thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+
+      <div class="panel-section">
+        <h3 class="section-title">我的成就</h3>
+        <div id="my-achievements" class="achievement-grid"></div>
+      </div>
+    </aside>
+
+    <main class="panel">
+      <div class="rooms-header">
+        <h2>游戏房间</h2>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-primary btn-sm" onclick="showSoloModal()">⚡ 单人快玩</button>
+          <button class="btn-primary btn-sm dream-gate-button" onclick="openDreamRoom()">✦ 幻境之门</button>
+          <button class="btn-primary btn-sm" onclick="showLoadMazeModal()">📂 加载存档</button>
+          <button class="btn-primary btn-sm" onclick="toggleCreateForm()">＋ 创建房间</button>
+        </div>
+      </div>
+
+      <div id="create-form" class="create-form" style="display:none">
+        <div class="form-row">
+          <label>房间名称</label>
+          <input id="r-name" type="text" placeholder="留空则使用默认名称">
+        </div>
+        <div class="form-row form-inline">
+          <div>
+            <label>逻辑行数（可移动格）</label>
+            <input id="r-rows" type="number" value="15" min="5" max="60">
+          </div>
+          <div>
+            <label>逻辑列数（可移动格）</label>
+            <input id="r-cols" type="number" value="15" min="5" max="60">
+          </div>
+        </div>
+        <div class="form-note">例如 5×6 表示 5 行、6 列可移动格；墙体会使用内部扩展网格绘制。</div>
+        <div class="form-row">
+          <label>生成算法</label>
+          <select id="r-algo">
+            <option>DFS 深度优先搜索</option>
+            <option>随机 Prim 算法</option>
+            <option>递归分割算法</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>游戏模式</label>
+          <select id="r-mode" onchange="onModeChange()">
+            <option>普通模式</option>
+            <option>黑暗模式</option>
+            <option>限时挑战</option>
+            <option>黑暗+限时</option>
+            <option>动态迷宫</option>
+          </select>
+        </div>
+        <div class="form-row" id="time-row" style="display:none">
+          <label>时间限制（秒）</label>
+          <input id="r-time" type="number" value="120" min="30" max="3600">
+        </div>
+        <div class="form-row">
+          <label>动态元素</label>
+          <select id="r-dynamic">
+            <option value="none">无附加，标准迷宫</option>
+            <option value="obstacle">移动障碍物</option>
+            <option value="timer">计时墙</option>
+            <option value="both">障碍物+计时墙</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>额外通道数（0=标准完美迷宫，增大可减少死胡同）</label>
+          <input id="r-extra-passages" type="number" value="0" min="0" max="50" style="width:100%">
+        </div>
+                <div class="form-row">
+          <label>AI 对战（0=无Bot）</label>
+          <div style="display:flex;gap:8px;">
+            <input id="r-bot-count" type="number" value="0" min="0" max="5" style="width:60px">
+            <select id="r-bot-difficulty" style="flex:1">
+              <option value="easy">简单</option>
+              <option value="normal" selected>普通</option>
+              <option value="hard">困难</option>
+              <option value="extreme">极难</option>
+            </select>
+          </div>
+        </div><button class="btn-primary" style="width:100%" onclick="createRoom()">创建并加入</button>
+      </div>
+
+      <div id="room-list" class="room-list">
+        <div class="empty-hint">暂无房间，来创建第一个吧！</div>
+      </div>
+    </main>
+
+    <aside id="lobby-side-panel" class="panel lobby-side-panel">
+      <div class="lobby-side-actions">
+        <button id="lobby-sidebar-toggle-panel" class="btn-secondary btn-sm" onclick="toggleLobbySidebar()">隐藏侧栏</button>
+        <button class="btn-primary btn-sm" onclick="openCurrentRoomView()">展开房间</button>
+      </div>
+      <div id="no-room" class="no-room-hint">
+        <p class="hint-icon">📩</p>
+        <p>你还没有加入任何房间</p>
+        <p class="hint-sub">在中间的房间列表点击「加入」即可进入</p>
+      </div>
+
+      <div id="room-detail" style="display:none">
+        <div class="room-detail-header">
+          <h3 id="rd-name"></h3>
+          <button class="btn-sm btn-danger" onclick="leaveRoom()">离开房间</button>
+        </div>
+        <button class="btn-primary room-expand-entry" onclick="openCurrentRoomView()">展开房间</button>
+
+        <div class="room-info">
+          <div class="info-row">
+            <span class="info-label">状态</span>
+            <span id="rd-status" class="badge-green">等待中</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">配置</span>
+            <span id="rd-config"></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">房主</span>
+            <span id="rd-host"></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">创建时间</span>
+            <span id="rd-created"></span>
+          </div>
+        </div>
+
+        <h4 class="sub-title">房间成员</h4>
+        <ul id="rd-players" class="player-list"></ul>
+
+        <div id="waiting-room-scene" class="waiting-room-scene"></div>
+
+        <div class="waiting-corner">
+          <div>
+            <h4 class="sub-title">等待互动角</h4>
+            <p id="waiting-mini-status" class="waiting-mini-status">收集星光可以获得少量金币</p>
+          </div>
+          <button class="btn-sm btn-secondary" onclick="playWaitingMiniGame()">✨ 收集星光</button>
+        </div>
+
+        <h4 class="sub-title">本局成绩排名</h4>
+        <table class="lb-table">
+          <thead>
+            <tr><th>#</th><th>玩家</th><th>用时(s)</th><th>步数</th></tr>
+          </thead>
+          <tbody id="rd-scores"></tbody>
+        </table>
+
+        <div id="host-controls" style="display:none; margin-top:12px;">
+          <button id="start-game-btn" class="btn-primary" style="width:100%" onclick="startGame()">
+            🚀 开始游戏（房主）
+          </button>
+          <p style="font-size:11px; color:#6e7681; margin:8px 0 0 0; text-align:center">
+            点击后游戏直接开始
+          </p>
+        </div>
+      </div>
+
+      <div class="chat-wrap">
+        <h4 class="sub-title">聊天室</h4>
+        <div id="chat-box" class="chat-box"></div>
+        <div class="chat-input-row">
+          <input id="chat-input" placeholder="输入消息，回车发送…">
+          <button class="btn-secondary btn-sm" onclick="toggleChatEmojis()">😊</button>
+          <button class="btn-primary btn-sm" onclick="sendChat()">发送</button>
+        </div>
+        <div id="chat-emoji-panel" class="chat-emoji-panel"></div>
+      </div>
+    </aside>
+
+  </div>
+
+</div>
+
+<!-- ═══ 游戏面板（游戏进行时全屏显示）══════════════════════════════════ -->
+<div id="game-panel" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#0d1117; z-index:1000;">
+  <div class="game-container">
+    <div class="game-header">
+      <button class="btn-sm" onclick="exitGame()">返回大厅</button>
+      <span id="game-title">迷宫游戏</span>
+      <button class="btn-sm btn-secondary layout-toggle" onclick="adjustGameScale(-0.1)" title="缩小迷宫画面">－</button>
+      <button id="game-scale-btn" class="btn-sm btn-secondary layout-toggle" onclick="resetGameScale()" title="重置迷宫画面比例">画面：100%</button>
+      <button class="btn-sm btn-secondary layout-toggle" onclick="adjustGameScale(0.1)" title="放大迷宫画面">＋</button>
+      <button id="game-sidebar-toggle" class="btn-sm btn-secondary layout-toggle" onclick="toggleGameSidebar()" title="隐藏或显示游戏侧边栏">隐藏侧栏</button>
+      <div class="game-stats">
+        <span id="game-mode">模式：普通</span>
+        <span id="game-time">⏱️ 0:00</span>
+        <span id="game-steps">👣 0 步</span>
+      </div>
+    </div>
+
+    <div class="game-canvas-wrapper">
+      <canvas id="game-canvas"></canvas>
+    </div>
+
+    <div class="game-sidebar">
+      <h4>游戏说明</h4>
+      <div class="game-controls">
+        <div class="control-item">W / ↑：上移</div>
+        <div class="control-item">S / ↓：下移</div>
+        <div class="control-item">A / ←：左移</div>
+        <div class="control-item">D / →：右移</div>
+        <div class="control-item">P：暂停/继续</div>
+        <div class="control-item">M：开/关 BGM</div>
+        <div class="control-item">长按 Q + 1/2/3/4/5/6：表情</div>
+        <div class="control-item">R：回到起点</div>
+        <div class="control-item">T：切换主题</div>
+      </div>
+
+      <h4>地图元素</h4>
+      <div class="game-controls legend-list">
+        <div><span class="legend-start">起</span> 绿色起点标记</div>
+        <div><span class="legend-end">🏁</span> 终点：到达后通关</div>
+        <div><span class="legend-obstacle">🚧</span> 移动障碍物：碰到会回到起点</div>
+        <div><span class="legend-wall"></span> 计时墙：周期出现并阻挡移动</div>
+      </div>
+
+      <h4>装备道具</h4>
+      <div class="game-controls">
+        <div class="control-item">
+          E：闪烁冲刺靴
+          <span class="equip-info-btn" onclick="toggleEquipInfo('sprint')" title="查看功能说明">ℹ️</span>
+        </div>
+        <div class="control-item">
+          H：破墙锤
+          <span class="equip-info-btn" onclick="toggleEquipInfo('hammer')" title="查看功能说明">ℹ️</span>
+        </div>
+        <div class="control-item">
+          G：巨力臂
+          <span class="equip-info-btn" onclick="toggleEquipInfo('power')" title="查看功能说明">ℹ️</span>
+        </div>
+      </div>
+
+      <!-- 装备功能说明弹窗 -->
+      <div id="equip-info-panel" class="equip-info-panel" style="display:none;">
+        <div class="equip-info-header">
+          <span id="equip-info-title">装备说明</span>
+          <span class="equip-info-close" onclick="toggleEquipInfo()">×</span>
+        </div>
+        <div id="equip-info-content" class="equip-info-content"></div>
+      </div>
+
+      <h4>道具说明</h4>
+      <div class="game-controls legend-list">
+        <div><span class="legend-icon">🧭</span> 指南针：显示全图 5 秒</div>
+        <div><span class="legend-icon">🛡️</span> 护盾：抵挡一次障碍物</div>
+        <div><span class="legend-icon">⏳</span> 时间胶囊：限时 +30 秒</div>
+        <div><span class="legend-icon">⭐</span> 星星：金币/成就加成</div>
+      </div>
+
+      <h4>我的状态</h4>
+      <div id="player-buff-status" class="player-buff"></div>
+
+      <h4>迷宫操作</h4>
+      <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:10px;">
+        <button class="btn-sm btn-secondary" onclick="saveMaze()">💾 保存迷宫</button>
+      </div>
+
+      <h4>迷宫编辑</h4>
+      <div class="game-controls" id="maze-edit-controls" style="display:none;">
+        <div class="control-item" style="color:#f0883e;">编辑模式：点击两个相邻格子打通墙壁</div>
+        <button id="edit-maze-btn" class="btn-secondary" style="margin-top:8px;width:100%;" onclick="requestEditLock()">获取编辑锁</button>
+        <button class="btn-sm" style="margin-top:8px;width:100%;" onclick="syncMaze()">同步迷宫</button>
+      </div>
+
+      <h4>玩家状态</h4>
+      <div id="player-states" class="player-states"></div>
+
+      <h4>本局成绩</h4>
+      <table class="lb-table">
+        <thead>
+          <tr><th>#</th><th>玩家</th><th>用时</th><th>步数</th></tr>
+        </thead>
+        <tbody id="game-scores"></tbody>
+      </table>
+    </div>
+    <div id="emote-wheel" class="emote-wheel"></div>
+    <div id="power-arm-wheel" class="power-arm-wheel"></div>
+  </div>
+</div>
+
+<!-- ═══ 房间大视图（新）═════════════════════════════════════════════════ -->
+<div id="room-view" class="room-view" style="display:none;">
+  <div class="room-view-header">
+    <div class="rv-header-left">
+      <button class="btn-sm btn-secondary" onclick="collapseRoomView()">收起房间</button>
+      <button class="btn-sm btn-danger" onclick="returnToLobby()">离开房间</button>
+    </div>
+    <div class="room-action-bar" aria-label="玩家动作">
+      <button type="button" onclick="triggerRoomSceneAction('wave')" title="挥手（1）"><kbd>1</kbd><span>👋 挥手</span></button>
+      <button type="button" onclick="triggerRoomSceneAction('sit')" title="坐下/起身（2）"><kbd>2</kbd><span>🪑 坐下</span></button>
+      <button type="button" onclick="triggerRoomSceneAction('cheer')" title="庆祝（3）"><kbd>3</kbd><span>🎉 庆祝</span></button>
+      <button type="button" onclick="triggerRoomSceneAction('gather')" title="收集动作（4）"><kbd>4</kbd><span>✨ 收集</span></button>
+      <button type="button" onclick="triggerRoomSceneAction('ready')" title="准备姿态（5）"><kbd>5</kbd><span>🗺️ 准备</span></button>
+      <button type="button" onclick="toggleRoomChatEmojis()" title="打开表情（6）"><kbd>6</kbd><span>😊 表情</span></button>
+    </div>
+    <span id="rv-room-name" class="rv-title">房间</span>
+    <span id="rv-room-status" class="badge-green">等待中</span>
+    <button id="room-expand-toggle" class="btn-sm btn-secondary layout-toggle" onclick="toggleRoomExpanded()" title="展开或恢复房间画面">展开房间</button>
+    <button id="room-sidebar-toggle" class="btn-sm btn-secondary layout-toggle" onclick="toggleRoomSidebar()" title="隐藏或显示房间侧边栏">隐藏侧栏</button>
+  </div>
+  <div class="room-view-content">
+    <!-- 左侧：大号等待场景 + 互动 -->
+    <div class="room-view-scene">
+      <div id="room-scene-large" class="room-scene-large room-garden-scene" onclick="onRoomSceneClick(event)">
+        <div class="room-scene-backdrop" aria-hidden="true">
+          <div class="scene-sky"></div>
+          <div class="scene-sun-glow"></div>
+          <div class="scene-cloud scene-cloud-a"></div>
+          <div class="scene-cloud scene-cloud-b"></div>
+          <div class="scene-distant-trees"></div>
+        </div>
+        <div class="scene-downloaded-decor" aria-hidden="true">
+          <img class="scene-pixel-decor scene-tree-sun" src="/static/assets/room/tree_sun.png" alt="">
+          <img class="scene-pixel-decor scene-tree-ember" src="/static/assets/room/tree_ember.png" alt="">
+          <img class="scene-pixel-decor scene-garden-signpost" src="/static/assets/room/garden_signpost.png" alt="">
+        </div>
+
+        <section class="scene-cottage" aria-label="开放式小屋休息区">
+          <div class="cottage-roof" aria-hidden="true"></div>
+          <div class="cottage-beam cottage-beam-left" aria-hidden="true"></div>
+          <div class="cottage-beam cottage-beam-right" aria-hidden="true"></div>
+          <div class="cottage-wall" aria-hidden="true"></div>
+          <div class="cottage-window" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="cottage-lamp" aria-hidden="true"></div>
+          <div class="cottage-floor" aria-hidden="true"></div>
+          <div class="cottage-rug" aria-hidden="true"></div>
+          <div class="cottage-sofa" aria-hidden="true"><i></i><i></i></div>
+          <div class="cottage-table" aria-hidden="true"></div>
+        </section>
+
+        <section class="scene-plaza" aria-label="中央花园广场">
+          <div class="plaza-lawn" aria-hidden="true"></div>
+          <div class="plaza-flower-ring" aria-hidden="true"></div>
+          <!-- 优化喷泉组件 -->
+          <div class="plaza-fountain enhanced-fountain" aria-hidden="true">
+            <div class="fountain-crown"><i></i><i></i><i></i></div>
+            <div class="fountain-upper-bowl"></div>
+            <div class="fountain-column"></div>
+            <div class="fountain-lower-bowl"><i></i><i></i><i></i></div>
+            <div class="fountain-water-stream"></div>
+            <div class="fountain-water-drop"></div>
+            <div class="fountain-splash-ring"></div>
+          </div>
+          <div class="scene-notice-board">
+            <span class="notice-kicker">迷宫花园休息站</span>
+            <strong class="scene-room-name">房间</strong>
+            <div class="notice-stats">
+              <span><b class="scene-player-count">0/0</b> 玩家</span>
+              <span class="scene-mode">普通模式</span>
+              <span class="scene-status">等待中</span>
+            </div>
+          </div>
+          <!-- 优化星光收集按钮 -->
+          <div class="garden-collectible-wrapper">
+            <button id="garden-collectible-star" class="garden-collectible-star enhanced-collectible" type="button"
+                    onclick="collectGardenStar(event)" aria-label="领取花园星光">
+              <span class="collectible-star">✨</span>
+              <em>点击领取</em>
+            </button>
+          </div>
+        </section>
+
+        <section class="scene-maze-gate" aria-label="篱笆迷宫入口">
+          <div class="maze-path" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="maze-hedge maze-hedge-left" aria-hidden="true"></div>
+          <div class="maze-hedge maze-hedge-right" aria-hidden="true"></div>
+          <div class="maze-gate" aria-hidden="true">
+            <div class="maze-gate-sign">迷宫入口</div>
+            <div class="maze-exit-mark">◇</div>
+          </div>
+          <div class="path-lamp path-lamp-left" aria-hidden="true"></div>
+          <div class="path-lamp path-lamp-right" aria-hidden="true"></div>
+        </section>
+
+        <div id="rsl-avatars" class="scene-avatar-layer"></div>
+        <div id="rsl-stars" class="scene-effects-layer" aria-hidden="true"></div>
+        <div class="scene-foreground" aria-hidden="true">
+          <div class="foreground-grass foreground-grass-a"></div>
+          <div class="foreground-grass foreground-grass-b"></div>
+          <div class="foreground-flowers"></div>
+          <div class="foreground-stones"></div>
+        </div>
+
+        <!-- 金币计数器 - 放在最后确保在最上层 -->
+        <div class="room-scene-coin-counter" id="room-scene-coin-counter">
+            <span class="coin-icon" aria-hidden="true"></span>
+            <span class="coin-label">金币</span>
+            <span class="coin-count" id="room-scene-coin-count">0</span>
+            <span class="coin-gain" id="room-scene-coin-gain" aria-live="polite"></span>
+        </div>
+        <div id="room-interaction-hint" class="room-interaction-hint" aria-live="polite">
+          <kbd>E</kbd><span>靠近场景物件可互动</span>
+        </div>
+        <div class="room-move-help"><span>WASD / 方向键移动</span><span>点击地面移动</span><span>E 互动</span></div>
+      </div>
+      <div class="scene-mobile-info" aria-label="房间场景信息">
+        <strong class="scene-room-name">房间</strong>
+        <span class="scene-player-count">0/0</span>
+        <span class="scene-mode">普通模式</span>
+        <span class="scene-status">等待中</span>
+      </div>
+      <div class="room-scene-actions">
+        <button class="btn-sm btn-secondary" onclick="playWaitingMiniGame()">✨ 收集星光</button>
+        <span id="rv-waiting-mini-status" class="waiting-mini-status">收集星光可获得金币</span>
+      </div>
+    </div>
+    <!-- 右侧：房间信息 + 成员 + 聊天 -->
+    <div class="room-view-sidebar">
+      <div class="rv-section">
+        <h4 class="sub-title">房间配置</h4>
+        <div id="rv-config" class="rv-config-info"></div>
+      </div>
+      <div class="rv-section">
+        <h4 class="sub-title">房间成员 <span id="rv-member-count"></span></h4>
+        <ul id="rv-players" class="player-list rv-player-list"></ul>
+      </div>
+      <div class="rv-section rv-chat-section">
+        <h4 class="sub-title">聊天室</h4>
+        <div id="rv-chat-box" class="chat-box rv-chat-box"></div>
+        <div class="chat-input-row">
+          <input id="rv-chat-input" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sendRoomChat()">
+          <button class="btn-secondary btn-sm" onclick="toggleRoomChatEmojis()">😊</button>
+          <button class="btn-primary btn-sm" onclick="sendRoomChat()">发送</button>
+        </div>
+        <div id="rv-chat-emoji-panel" class="chat-emoji-panel"></div>
+      </div>
+      <div id="rv-host-controls" class="rv-section" style="display:none;">
+        <button id="rv-start-game-btn" class="btn-primary" style="width:100%" onclick="startGame()">
+          🚀 开始游戏
+        </button>
+        <p style="font-size:11px; color:#6e7681; margin:8px 0 0 0; text-align:center">
+          点击后游戏直接开始
+        </p>
+      </div>
+      <div id="rv-guest-controls" class="rv-section" style="display:none;">
+        <p style="text-align:center; color:#6e7681; font-size:.82rem;">等待房主开始游戏...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 设置面板模态框 ═══════════════════════════════════════════════════ -->
+<div id="settings-modal" class="modal">
+  <div class="modal-content settings-content">
+    <div class="modal-header">
+      <h2>⚙️ 游戏设置</h2>
+      <button class="modal-close" onclick="closeSettings()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-section">
+        <h4>🎨 视觉主题</h4>
+        <div class="setting-theme-section">
+          <div class="setting-theme-label">
+            <span>大厅配色</span>
+            <span id="theme-display-name"></span>
+          </div>
+          <select id="lobby-theme-select" class="setting-theme-select" onchange="changeLobbyTheme()">
+            <option value="classic">经典暗色</option>
+            <option value="dawn-garden">黎明花园</option>
+            <option value="sunset-town">黄昏小镇</option>
+            <option value="forest-ruins">森林遗迹</option>
+            <option value="starlight">星光</option>
+            <option value="snow-minimal">雪境</option>
+          </select>
+          <div id="theme-recommendation" class="theme-recommendation" style="display:none;"></div>
+        </div>
+        <div class="form-note" style="margin-top:12px;">下方主题只改变游戏迷宫画布，不影响大厅配色。</div>
+        <div id="theme-grid" class="theme-grid" style="margin-top:8px;"></div>
+      </div>
+      <div class="settings-section">
+        <h4>🎨 自定义美化</h4>
+        <div class="setting-item">
+          <label>启用自定义主题</label>
+          <input type="checkbox" id="use-custom-theme" onchange="toggleCustomTheme()">
+        </div>
+        <div class="setting-item">
+          <label>墙体颜色</label>
+          <input type="color" id="wall-color" value="#161b22" onchange="updateCustomSettings()">
+        </div>
+        <div class="setting-item">
+          <label>路径颜色</label>
+          <input type="color" id="path-color" value="#e6edf3" onchange="updateCustomSettings()">
+        </div>
+        <div class="setting-item">
+          <label>背景颜色</label>
+          <input type="color" id="bg-color" value="#0d1117" onchange="updateCustomSettings()">
+        </div>
+        <div class="setting-item">
+          <label>角色颜色</label>
+          <input type="color" id="player-color" value="#238636" onchange="updateCustomSettings()">
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4>🔊 音效设置</h4>
+        <div class="setting-item">
+          <label>音效开关</label>
+          <input type="checkbox" id="sound-enabled" checked onchange="toggleSound()">
+        </div>
+        <div class="setting-item">
+          <label>音效音量</label>
+          <input type="range" id="sound-volume" min="0" max="100" value="70" onchange="changeVolume()">
+        </div>
+        <div class="setting-item">
+          <label>大厅 / 游戏 BGM</label>
+          <input type="checkbox" id="music-enabled" checked onchange="toggleMusic()">
+        </div>
+        <div class="setting-item">
+          <label>音乐风格</label>
+          <select id="bgm-preset" onchange="changeBgmPreset()">
+            <option value="calm">星光大厅</option>
+            <option value="forest">森林漫步</option>
+            <option value="sprint">竞速脉冲</option>
+            <option value="off">关闭</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h4>🎮 游戏控制</h4>
+        <div class="setting-item">
+          <label>视野范围（黑暗模式）</label>
+          <input type="number" id="view-range" value="3" min="1" max="10" onchange="updateSettings()">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="closeSettings()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 商店模态框 ═══════════════════════════════════════════════════════ -->
+<div id="shop-modal" class="modal">
+  <div class="modal-content settings-content">
+    <div class="modal-header">
+      <h2>🛒 迷宫商店</h2>
+      <button class="modal-close" onclick="closeShop()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="shop-wallet">当前金币：<strong id="shop-coins">0</strong></div>
+      <div id="shop-grid" class="shop-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 成就面板模态框 ═══════════════════════════════════════════════════ -->
+<!-- 仓库 / 皮肤衣柜 -->
+<div id="dream-room-modal" class="modal">
+  <div class="modal-content settings-content dream-room-content">
+    <div class="modal-header">
+      <h2>✦ 幻境准备房</h2>
+      <button class="modal-close" onclick="closeDreamRoom()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="dream-room-hero">
+        <canvas id="dream-room-character" width="180" height="180"></canvas>
+        <div>
+          <span class="dream-room-kicker">DREAM MAZE · THREE.JS</span>
+          <h3 id="dream-room-character-name">Aria</h3>
+          <p>沿悬浮路径抵达幻境旗帜。跌入虚空不会扣除普通模式成绩。</p>
+        </div>
+      </div>
+      <div class="dream-room-options">
+        <div><span>模式</span><strong>单人</strong></div>
+        <div><span>难度</span><strong>探索</strong></div>
+        <div><span>渲染器</span><strong>Three.js</strong></div>
+      </div>
+      <p class="form-note">演示阶段暂不要求普通迷宫通关；正式版再接入“首次通关后解锁”。</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="closeDreamRoom()">返回大厅</button>
+      <button class="btn-primary" onclick="startDreamMaze()">进入单人幻境</button>
+    </div>
+  </div>
+</div>
+
+<div id="inventory-modal" class="modal">
+  <div class="modal-content settings-content">
+    <div class="modal-header">
+      <h2>🎒 仓库与角色</h2>
+      <button class="modal-close" onclick="closeInventory()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="inventory-summary">
+        <div>
+          <span>当前金币</span>
+          <strong id="inventory-coins">0</strong>
+        </div>
+        <div>
+          <span>当前角色</span>
+          <strong id="inventory-character-name">Aria</strong>
+        </div>
+      </div>
+
+      <h4 class="inventory-title">角色衣柜</h4>
+      <div id="character-showcase" class="skin-showcase"></div>
+      <div id="inventory-characters" class="inventory-grid character-wardrobe-grid"></div>
+
+      <h4 class="inventory-title">装备仓库</h4>
+      <div id="inventory-equipment" class="inventory-grid"></div>
+
+      <h4 class="inventory-title">外观徽记（兼容旧存档）</h4>
+      <div id="skin-showcase" class="skin-showcase"></div>
+      <div id="inventory-skins" class="inventory-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 保存迷宫 -->
+<div id="save-maze-modal" class="modal">
+  <div class="modal-content settings-content">
+    <div class="modal-header">
+      <h2>💾 保存迷宫</h2>
+      <button class="modal-close" onclick="closeSaveMazeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label>保存名称</label>
+        <input id="save-maze-name" type="text" placeholder="例如：森林竞速迷宫">
+      </div>
+      <div class="form-row">
+        <label>备注</label>
+        <input id="save-maze-note" type="text" placeholder="例如：适合双人竞速 / 暗黑模式">
+      </div>
+      <div class="setting-item">
+        <label>保存当前道具和动态元素</label>
+        <input type="checkbox" id="save-maze-dynamics" checked>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="confirmSaveMaze()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div id="achievements-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🏆 成就系统</h2>
+      <button class="modal-close" onclick="closeAchievements()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div id="achievements-list" class="achievements-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 游戏结束面板 ═══════════════════════════════════════════════════ -->
+<div id="game-over-modal" class="modal">
+  <div class="modal-content game-over-content">
+    <div class="modal-header">
+      <h2 id="game-over-title">🎉 恭喜通关！</h2>
+    </div>
+    <div class="modal-body">
+      <div class="game-over-stats">
+        <p>结果：<span id="go-result">-</span></p>
+        <p>用时：<span id="go-time">0:00</span></p>
+        <p>步数：<span id="go-steps">0</span></p>
+        <p>迷宫尺寸：<span id="go-size">15×15</span></p>
+        <p>生成算法：<span id="go-algo">DFS</span></p>
+      </div>
+      <div id="game-over-player-statuses" class="game-over-player-statuses"></div>
+      <div id="unlocked-achievements" class="unlocked-achievements"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" id="go-play-again" onclick="playAgainSame()">🔄 再来一局</button>
+      <button class="btn-secondary" id="go-edit-config" onclick="toggleGameOverConfig()" style="display:none">⚙ 修改配置</button>
+      <button class="btn-secondary" onclick="returnToLobbyFromGameOver()">🏠 返回大厅</button>
+    </div>
+    <div id="game-over-config" class="game-over-config" style="display:none">
+      <div class="form-row">
+        <label>房间名称</label>
+        <input id="go-cfg-name" type="text" placeholder="房间名称">
+      </div>
+      <div class="form-row">
+        <label>游戏模式</label>
+        <select id="go-cfg-mode" onchange="onGoCfgModeChange()">
+          <option>普通模式</option>
+          <option>黑暗模式</option>
+          <option>限时挑战</option>
+          <option>黑暗+限时</option>
+          <option>动态迷宫</option>
+        </select>
+      </div>
+      <div class="form-row" id="go-cfg-time-row" style="display:none">
+        <label>时间限制(秒)</label>
+        <input id="go-cfg-time" type="number" value="120" min="30" max="3600">
+      </div>
+      <div class="form-row">
+        <label>动态元素</label>
+        <select id="go-cfg-dynamic">
+          <option value="none">无</option>
+          <option value="obstacle">动态障碍</option>
+          <option value="timer">计时墙</option>
+          <option value="both">障碍+计时</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>最大玩家数</label>
+        <input id="go-cfg-max-players" type="number" value="4" min="1" max="10">
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="applyGameOverConfig()">应用配置并开始</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 单人快速游戏模态框 ═══════════════════════════════════════════════ -->
+<div id="solo-modal" class="modal">
+  <div class="modal-content settings-content">
+    <div class="modal-header">
+      <h2>⚡ 单人快速游戏</h2>
+      <button class="modal-close" onclick="closeSoloModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row form-inline">
+        <div>
+          <label>逻辑行数（可移动格）</label>
+          <input id="solo-rows" type="number" value="15" min="5" max="60">
+        </div>
+        <div>
+          <label>逻辑列数（可移动格）</label>
+          <input id="solo-cols" type="number" value="15" min="5" max="60">
+        </div>
+      </div>
+      <div class="form-note">例如 5×6 表示 5 行、6 列可移动格；墙体会使用内部扩展网格绘制。</div>
+      <div class="form-row">
+        <label>生成算法</label>
+        <select id="solo-algo">
+          <option>DFS 深度优先搜索</option>
+          <option>随机 Prim 算法</option>
+          <option>递归分割算法</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>游戏模式</label>
+        <select id="solo-mode" onchange="onSoloModeChange()">
+          <option>普通模式</option>
+          <option>黑暗模式</option>
+          <option>限时挑战</option>
+          <option>黑暗+限时</option>
+          <option>动态迷宫</option>
+        </select>
+      </div>
+      <div class="form-row" id="solo-time-row" style="display:none">
+        <label>时间限制（秒）</label>
+        <input id="solo-time" type="number" value="120" min="30" max="3600">
+      </div>
+      <div class="form-row">
+        <label>额外通道数（0=标准完美迷宫，增大可减少死胡同、增加环路）</label>
+        <input id="solo-passages" type="number" value="0" min="0" max="50">
+      </div>
+      <div class="form-row">
+        <label>动态元素</label>
+        <select id="solo-dynamic">
+          <option value="none">无附加</option>
+          <option value="obstacle">移动障碍物</option>
+          <option value="timer">计时墙</option>
+          <option value="both">障碍物+计时墙</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>AI 对手（0=纯单人）</label>
+        <div style="display:flex;gap:8px;">
+          <input id="solo-bot-count" type="number" value="0" min="0" max="5" style="width:72px">
+          <select id="solo-bot-difficulty" style="flex:1">
+            <option value="easy">简单</option>
+            <option value="normal" selected>普通</option>
+            <option value="hard">困难</option>
+            <option value="extreme">极难</option>
+          </select>
+        </div>
+        <div class="form-note">加入 AI 后会使用私人联机规则，真人与 Bot 的移动、道具和终点均由服务器同步。</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-primary" onclick="doStartSolo()">🚀 开始游戏</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 加载存档模态框 ═══════════════════════════════════════════════════ -->
+<div id="load-maze-modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>📂 加载已保存迷宫</h2>
+      <button class="modal-close" onclick="closeLoadMazeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <ul id="save-list" class="save-list">
+        <li class="empty">加载中...</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Toast 通知 -->
+<div id="toast" class="toast"></div>
+
+<!-- socket.io-client -->
+<script src="/static/socket.io.min.js"></script>
+<script src="/static/app.js?v=new-characters-room-actions-3"></script>
+</body>
+</html>

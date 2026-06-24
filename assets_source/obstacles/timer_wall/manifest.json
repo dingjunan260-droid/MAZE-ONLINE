@@ -1,0 +1,54 @@
+{
+  "id": "timer_wall",
+  "display_name": "计时光墙",
+  "display_name_en": "Timer Wall",
+  "category": "timed_barrier",
+  "theme": ["classic", "starlight"],
+  "description": "周期性显隐的半透明能量墙，用于制造节奏感和路径变化。已有完整服务端逻辑（_toggle_timer_walls + timer_walls_visible）。",
+  "version": "1.0.0",
+  "states": [
+    {
+      "id": "visible",
+      "name": "可见",
+      "description": "半透明能量墙，发光边框符文，清晰阻挡",
+      "wall_color": "#a09888",
+      "rune_color": "#b088f0",
+      "opacity": 1.0
+    },
+    {
+      "id": "fading_out",
+      "name": "消隐中",
+      "description": "透明度渐减，符文先熄灭，粒子消散",
+      "wall_color": "#a09888",
+      "rune_color": "#6b5b4d",
+      "opacity": "1.0→0.0",
+      "duration_ms": 400
+    },
+    {
+      "id": "hidden",
+      "name": "隐藏",
+      "description": "完全透明，地面残留微弱符文投影",
+      "wall_color": "—",
+      "rune_color": "#4a3728",
+      "opacity": 0.0
+    },
+    {
+      "id": "fading_in",
+      "name": "显现中",
+      "description": "透明度渐增至1，符文渐亮，粒聚拢",
+      "wall_color": "#a09888",
+      "rune_color": "#9060e0→#b088f0",
+      "opacity": "0.0→1.0",
+      "duration_ms": 400
+    }
+  ],
+  "skill_interaction": [],
+  "art_status": "concept_ready",
+  "runtime_status": "active",
+  "prototype_assets": { "path": "prototype/", "states": {}, "note": "待制作四态 SVG 原型 + 脉冲粒 + 消散粒 + 凝聚光线特效" },
+  "design_reference": null,
+  "design_prompt_zh": "一张专业游戏生产设定板，主题为"计时光墙（Timer Wall）"机关障碍物。适用于2D迷宫与未来Three.js版本。包含正视图、侧视图、45度视角、俯视斜45度迷宫视图；展示 visible、fading out、hidden、fading in 四种状态；材质为半透明能量墙、发光边框、节奏符文；特效样例包括脉冲亮起、消散粒子、重新凝聚的光线。白底、技术图纸式布局、清晰分区。",
+  "design_prompt_en": "A professional game production design sheet for a \"Timer Wall\" obstacle in a maze game. Include front, side, and 45-degree views plus a top-down isometric gameplay version. Show the four states: visible, fading out, hidden, and fading in. The wall should look like a semi-transparent energy barrier with glowing frame runes and rhythmic pulse effects. Include FX samples for pulsing, dissolving particles, and reforming light. White background, organized technical asset-sheet layout.",
+  "created_at": "2026-06-22",
+  "updated_at": "2026-06-22T18:00"
+}

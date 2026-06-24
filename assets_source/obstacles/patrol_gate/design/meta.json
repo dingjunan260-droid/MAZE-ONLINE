@@ -1,0 +1,34 @@
+{
+  "id": "patrol_gate",
+  "version": "1.0.0",
+  "status": "concept-approved",
+  "source": "Gemini",
+  "approved": true,
+  "approved_by": "安安",
+  "approved_at": "2026-06-22",
+  "design_files": [
+    {
+      "file": "patrol_gate_concept.svg",
+      "type": "concept_board",
+      "description": "四状态概念设计板 — Idle / Warning / Moving / Blocked"
+    }
+  ],
+  "visual_language": {
+    "primary_material": "Ancient Stone (sandstone texture)",
+    "frame_material": "Bronze Frame (weathered metal)",
+    "energy_core": "Cyan Energy Core (luminous teal)",
+    "palette": {
+      "stone_base": "#9e8c7a",
+      "stone_dark": "#7a6b5d",
+      "bronze_light": "#c49a4a",
+      "bronze_mid": "#a07830",
+      "bronze_dark": "#7a5a20",
+      "cyan_core": "#00f0ff",
+      "cyan_glow": "#4ecdc4",
+      "warning_glow": "#f5c842",
+      "moving_glow": "#f06060",
+      "blocked_dim": "#8b7355"
+    }
+  },
+  "notes": "概念设计板仅作为美术参考和规范文档使用，不导入为运行时精灵或纹理。运行时资产将根据此设计板另行制作。"
+}

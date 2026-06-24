@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "character_id": "flame_female",
+  "source_size": [
+    887,
+    1774
+  ],
+  "canvas": [
+    576,
+    768
+  ],
+  "frame": [
+    96,
+    96
+  ],
+  "frames": [
+    {
+      "direction": "N",
+      "frame": 0,
+      "bbox": [
+        29,
+        7,
+        66,
+        93
+      ]
+    },
+    {
+      "direction": "N",
+      "frame": 1,
+      "bbox": [
+        29,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "N",
+      "frame": 2,
+      "bbox": [
+        29,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "N",
+      "frame": 3,
+      "bbox": [
+        29,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "N",
+      "frame": 4,
+      "bbox": [
+        28,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "N",
+      "frame": 5,
+      "bbox": [
+        29,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "NE",
+      "frame": 0,
+      "bbox": [
+        28,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "NE",
+      "frame": 1,
+      "bbox": [
+        27,
+        7,
+        68,
+        93
+      ]
+    },
+    {
+      "direction": "NE",
+      "frame": 2,
+      "bbox": [
+        27,
+        7,
+        68,
+        93
+      ]
+    },
+    {
+      "direction": "NE",
+      "frame": 3,
+      "bbox": [
+        27,
+        7,
+        68,
+        93
+      ]
+    },
+    {
+      "direction": "NE",
+      "frame": 4,
+      "bbox": [
+        31,
+        7,
+        64,
+        93
+      ]
+    },
+    {
+      "direction": "NE",
+      "frame": 5,
+      "bbox": [
+        27,
+        7,
+        69,
+        93
+      ]
+    },
+    {
+      "direction": "E",
+      "frame": 0,
+      "bbox": [
+        29,
+        7,
+        66,
+        93
+      ]
+    },
+    {
+      "direction": "E",
+      "frame": 1,
+      "bbox": [
+        29,
+        7,
+        66,
+        93
+      ]
+    },
+    {
+      "direction": "E",
+      "frame": 2,
+      "bbox": [
+        28,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "E",
+      "frame": 3,
+      "bbox": [
+        28,
+        7,
+        67,
+        93
+      ]
+    },
+    {
+      "direction": "E",
+      "frame": 4,
+      "bbox": [
+        25,
+        7,
+        70,
+        93
+      ]
+    },
+    {
+      "direction": "E",
+      "frame": 5,
+      "bbox": [
+        27,
+        7,
+        69,
+        93
+      ]
+    },
+    {
+      "direction": "SE",
+      "frame": 0,
+      "bbox": [
+        33,
+        7,
+        62,
+        93
+      ]
+    },
+    {
+      "direction": "SE",
+      "frame": 1,
+      "bbox": [
+        33,
+        7,
+        62,
+        93
+      ]
+    },
+    {
+      "direction": "SE",
+      "frame": 2,
+      "bbox": [
+        33,
+        7,
+        63,
+        93
+      ]
+    },
+    {
+      "direction": "SE",
+      "frame": 3,
+      "bbox": [
+        32,
+        7,
+        63,
+        93
+      ]
+    },
+    {
+      "direction": "SE",
+      "frame": 4,
+      "bbox": [
+        33,
+        7,
+        63,
+        93
+      ]
+    },
+    {
+      "direction": "SE",
+      "frame": 5,
+      "bbox": [
+        32,
+        7,
+        63,
+        93
+      ]
+    },
+    {
+      "direction": "S",
+      "frame": 0,
+      "bbox": [
+        35,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "S",
+      "frame": 1,
+      "bbox": [
+        35,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "S",
+      "frame": 2,
+      "bbox": [
+        35,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "S",
+      "frame": 3,
+      "bbox": [
+        35,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "S",
+      "frame": 4,
+      "bbox": [
+        35,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "S",
+      "frame": 5,
+      "bbox": [
+        35,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "SW",
+      "frame": 0,
+      "bbox": [
+        32,
+        7,
+        64,
+        93
+      ]
+    },
+    {
+      "direction": "SW",
+      "frame": 1,
+      "bbox": [
+        32,
+        7,
+        64,
+        93
+      ]
+    },
+    {
+      "direction": "SW",
+      "frame": 2,
+      "bbox": [
+        32,
+        7,
+        64,
+        93
+      ]
+    },
+    {
+      "direction": "SW",
+      "frame": 3,
+      "bbox": [
+        32,
+        7,
+        64,
+        93
+      ]
+    },
+    {
+      "direction": "SW",
+      "frame": 4,
+      "bbox": [
+        32,
+        7,
+        64,
+        93
+      ]
+    },
+    {
+      "direction": "SW",
+      "frame": 5,
+      "bbox": [
+        32,
+        7,
+        64,
+        93
+      ]
+    },
+    {
+      "direction": "W",
+      "frame": 0,
+      "bbox": [
+        35,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "W",
+      "frame": 1,
+      "bbox": [
+        34,
+        7,
+        61,
+        93
+      ]
+    },
+    {
+      "direction": "W",
+      "frame": 2,
+      "bbox": [
+        33,
+        7,
+        62,
+        93
+      ]
+    },
+    {
+      "direction": "W",
+      "frame": 3,
+      "bbox": [
+        34,
+        7,
+        62,
+        93
+      ]
+    },
+    {
+      "direction": "W",
+      "frame": 4,
+      "bbox": [
+        33,
+        7,
+        63,
+        93
+      ]
+    },
+    {
+      "direction": "W",
+      "frame": 5,
+      "bbox": [
+        33,
+        7,
+        62,
+        93
+      ]
+    },
+    {
+      "direction": "NW",
+      "frame": 0,
+      "bbox": [
+        23,
+        7,
+        72,
+        93
+      ]
+    },
+    {
+      "direction": "NW",
+      "frame": 1,
+      "bbox": [
+        22,
+        7,
+        73,
+        93
+      ]
+    },
+    {
+      "direction": "NW",
+      "frame": 2,
+      "bbox": [
+        23,
+        7,
+        72,
+        93
+      ]
+    },
+    {
+      "direction": "NW",
+      "frame": 3,
+      "bbox": [
+        22,
+        7,
+        74,
+        93
+      ]
+    },
+    {
+      "direction": "NW",
+      "frame": 4,
+      "bbox": [
+        22,
+        7,
+        74,
+        93
+      ]
+    },
+    {
+      "direction": "NW",
+      "frame": 5,
+      "bbox": [
+        21,
+        7,
+        74,
+        93
+      ]
+    }
+  ]
+}

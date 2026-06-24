@@ -1,0 +1,46 @@
+{
+  "_comment": "MazeOnline shared IDs. Legacy character aliases remain accepted through the character manifest.",
+  "version": "2.0",
+  "characters": {
+    "aria": {"name": "Aria", "name_zh": "艾莉亚", "archetype": "explorer", "skill_id": "steady_step"},
+    "orin": {"name": "Orin", "name_zh": "奥瑞恩", "archetype": "explorer", "skill_id": "steady_step"},
+    "shadow_female": {"name": "Nyra", "name_zh": "尼拉", "archetype": "shadow", "skill_id": "shadow_step"},
+    "shadow_male": {"name": "Kael", "name_zh": "凯尔", "archetype": "shadow", "skill_id": "shadow_step"},
+    "starlight_female": {"name": "Selene", "name_zh": "塞琳", "archetype": "starlight", "skill_id": "starlight_guide"},
+    "starlight_male": {"name": "Cyrus", "name_zh": "塞勒斯", "archetype": "starlight", "skill_id": "starlight_guide"},
+    "flame_female": {"name": "Aeris", "name_zh": "艾丽丝", "archetype": "flame", "skill_id": "swift_wind"},
+    "flame_male": {"name": "Riven", "name_zh": "里文", "archetype": "flame", "skill_id": "swift_wind"}
+  },
+  "archetypes": {
+    "explorer": {"name": "探险者"},
+    "shadow": {"name": "影刃"},
+    "starlight": {"name": "星核"},
+    "flame": {"name": "青焰"}
+  },
+  "skills": {
+    "steady_step": {"name": "稳健步伐", "scope": "shared_default_character_skill"},
+    "shadow_step": {"name": "影步", "scope": "character_archetype_skill"},
+    "starlight_guide": {"name": "星光指引", "scope": "character_archetype_skill"},
+    "swift_wind": {"name": "疾风", "scope": "character_archetype_skill"}
+  },
+  "skins": {
+    "default": {"name": "默认角色", "icon": "●"},
+    "skin_shadow": {"name": "影刃潜行者", "icon": "●"},
+    "skin_starlight": {"name": "星核旅人", "icon": "✦"},
+    "skin_ranger": {"name": "青焰游侠", "icon": "●"}
+  },
+  "items": {
+    "flashlight": {"name": "手电筒", "icon": "light", "price": 80, "desc": "黑暗模式视野+1"},
+    "hammer": {"name": "破墙锤", "icon": "hammer", "price": 120, "desc": "破墙或清障碍"},
+    "power_arm": {"name": "巨力臂", "icon": "arm", "price": 160, "desc": "改变地形"},
+    "sprint_shoes": {"name": "闪烁冲刺鞋", "icon": "shoe", "price": 100, "desc": "闪现3格"},
+    "founder_badge": {"name": "Founder Badge", "wearable": true}
+  },
+  "achievements": {
+    "first_win": {"name": "初出茅庐"}, "speed_demon": {"name": "速通大师"},
+    "dark_walker": {"name": "黑暗探险家"}, "time_warrior": {"name": "时间战士"},
+    "extreme": {"name": "极限挑战者"}, "big_maze": {"name": "迷宫征服者"},
+    "long_walk": {"name": "长征路上"}, "persistent": {"name": "百折不挠"},
+    "algorithm_all": {"name": "算法全能"}, "perfect_run": {"name": "一气呵成"}
+  }
+}

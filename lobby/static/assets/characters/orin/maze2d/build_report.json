@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "status": "mvp_accepted",
+  "non_destructive": true,
+  "canvas": [
+    576,
+    768
+  ],
+  "frame": [
+    96,
+    96
+  ],
+  "foot_anchor_alpha_bottom": 94,
+  "source_sha256": {
+    "N": "6590de2d6003e8dcd88316ca97b21e1773eda4d73013ef356a0cd9cae83ce458",
+    "NE": "ceed934a60c33456a263aaf4d8633dbf6242ef9a2afa697717ee79bd1f2ea784",
+    "E": "0b83a215308bb6c2a63e1d05519f9ae442c880f1e225182d474e6dd95ada6157",
+    "SE": "73c0eabdac29497706efec714dfc3e06b4259bfa87b38c813eb5b0fc2c3f2ff5",
+    "S": "188d4da1164261524c5d42357d1dcd17c99ebe9ab05457d036bef8b45acf84b5",
+    "SW": "07c9c40ca8d517034a9b988849a9a04606b37dbfa6dc3503f6faa7518f1fe50e",
+    "W": "2c3bd14c5fd2431aca4c4b6349c89b0296810010f7deabdddbd66e97ea6a4e00",
+    "NW": "26a6d044315ff31442fc0de03f228495b3530b75b63c72a829b8ddbc19784941"
+  },
+  "directions": {
+    "N": {
+      "source_size": [
+        3072,
+        512
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        249,
+        7,
+        249
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            30,
+            6,
+            67,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            30,
+            6,
+            67,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            25,
+            6,
+            66,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            25,
+            6,
+            64,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            24,
+            6,
+            64,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            28,
+            6,
+            69,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    },
+    "NE": {
+      "source_size": [
+        1774,
+        887
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        239,
+        7,
+        234
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            39,
+            6,
+            68,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            38,
+            6,
+            69,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            38,
+            6,
+            80,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            38,
+            6,
+            80,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            39,
+            6,
+            82,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            23,
+            6,
+            63,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    },
+    "E": {
+      "source_size": [
+        1774,
+        887
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        243,
+        6,
+        234
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            35,
+            6,
+            62,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            35,
+            6,
+            62,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            25,
+            6,
+            68,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            28,
+            6,
+            73,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            29,
+            6,
+            79,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            25,
+            6,
+            61,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    },
+    "SE": {
+      "source_size": [
+        2172,
+        724
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        247,
+        6,
+        249
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            37,
+            6,
+            70,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            38,
+            6,
+            70,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            20,
+            6,
+            63,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            19,
+            6,
+            61,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            18,
+            6,
+            54,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            15,
+            6,
+            55,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    },
+    "S": {
+      "source_size": [
+        2172,
+        724
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        246,
+        5,
+        247
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            29,
+            6,
+            67,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            29,
+            6,
+            67,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            25,
+            6,
+            62,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            26,
+            6,
+            64,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            25,
+            6,
+            62,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            26,
+            6,
+            63,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    },
+    "SW": {
+      "source_size": [
+        2172,
+        724
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        247,
+        7,
+        248
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            30,
+            6,
+            62,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            31,
+            6,
+            61,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            34,
+            6,
+            77,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            33,
+            6,
+            77,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            33,
+            6,
+            78,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            34,
+            6,
+            78,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    },
+    "W": {
+      "source_size": [
+        2172,
+        724
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        240,
+        5,
+        240
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            33,
+            6,
+            61,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            33,
+            6,
+            62,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            28,
+            6,
+            73,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            33,
+            6,
+            78,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            24,
+            6,
+            70,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            27,
+            6,
+            74,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    },
+    "NW": {
+      "source_size": [
+        2172,
+        724
+      ],
+      "segmentation": "six largest alpha-connected components, sorted left-to-right",
+      "estimated_chroma": [
+        249,
+        6,
+        249
+      ],
+      "frames": [
+        {
+          "frame": 0,
+          "bbox": [
+            39,
+            6,
+            71,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 1,
+          "bbox": [
+            39,
+            6,
+            71,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 2,
+          "bbox": [
+            26,
+            6,
+            66,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 3,
+          "bbox": [
+            18,
+            6,
+            64,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 4,
+          "bbox": [
+            20,
+            6,
+            69,
+            94
+          ],
+          "magenta_like_pixels": 0
+        },
+        {
+          "frame": 5,
+          "bbox": [
+            16,
+            6,
+            55,
+            94
+          ],
+          "magenta_like_pixels": 0
+        }
+      ]
+    }
+  }
+}

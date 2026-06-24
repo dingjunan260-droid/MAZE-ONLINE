@@ -1,0 +1,49 @@
+{
+  "id": "one_way_hidden_wall",
+  "display_name": "单向隐藏墙",
+  "display_name_en": "One-Way Hidden Wall",
+  "category": "hidden_wall",
+  "theme": ["dream_labyrinth", "forest_ruins"],
+  "description": "从一侧看似普通背景墙，另一侧或被探测后才显露可通行结构。具备强烈谜题感和"发现惊喜"。最适合与 Constellation_Scan 技能绑定。",
+  "version": "1.0.0",
+  "states": [
+    {
+      "id": "concealed",
+      "name": "伪装",
+      "description": "从普通视角看与周围墙体一致，无任何视觉破绽",
+      "color": "匹配周围墙体",
+      "effect": null
+    },
+    {
+      "id": "hinted",
+      "name": "提示",
+      "description": "被扫描后微光亮起，墙面浮现若隐若现的拱门轮廓",
+      "color": "墙体+微光轮廓",
+      "effect": "拱门轮廓若隐若现",
+      "trigger": "constellation_scan 范围"
+    },
+    {
+      "id": "revealed",
+      "name": "显形",
+      "description": "完全显露出可通行结构，星光粒子沿门框流动",
+      "color": "完整拱门结构",
+      "effect": "星光粒子流动+门框发光",
+      "trigger": "主动确认通过 / 持续扫描"
+    },
+    {
+      "id": "passable",
+      "name": "可通行",
+      "description": "玩家可穿过，通过后从另一侧看仍保持显形（单向性）",
+      "color": "开启状态",
+      "effect": "中心通过区域柔光"
+    }
+  ],
+  "skill_interaction": ["constellation_scan"],
+  "art_status": "concept_pending",
+  "runtime_status": "pending",
+  "prototype_assets": { "path": "prototype/", "states": {}, "note": "待制作四态 SVG 原型 + 伪装/显形渐变 + 拱门闪烁" },
+  "design_reference": null,
+  "design_prompt_zh": "一张专业游戏设定板，主题为"单向隐藏墙（One-Way Hidden Wall）"。适用于迷宫和梦境谜题。内容包括正视图、侧视图、45度视角、俯视斜45度小图；展示 concealed、hinted、revealed、passable 四种状态；强调它从普通视角看像普通墙面，但被扫描或接近后会显露可通行结构。配色与材质需体现伪装、显形、谜题提示。白底、技术图纸布局。",
+  "design_prompt_en": "A professional game production design sheet for a \"One-Way Hidden Wall\" used in maze and dream puzzle gameplay. Include front, side, 45-degree, and top-down isometric views. Show the four states: concealed, hinted, revealed, and passable. The obstacle should appear like a normal wall at first, then reveal hidden passable structure when scanned or approached. Include a subtle disguise material, reveal cues, and puzzle-oriented FX hints. White background, technical concept-sheet presentation.",
+  "created_at": "2026-06-22"
+}

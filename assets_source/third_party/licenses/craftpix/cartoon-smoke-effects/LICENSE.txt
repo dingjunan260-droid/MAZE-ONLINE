@@ -1,0 +1,23 @@
+# Free Cartoon Smoke Effects — 许可证记录
+
+包名：Free Cartoon Smoke Effects Asset Pack
+作者：CraftPix.net
+来源URL：https://craftpix.net/freebies/free-cartoon-smoke-effects-asset-pack/
+许可证URL：https://craftpix.net/file-licenses/
+访问日期：2026-06-22
+
+## 许可条款（Freebie License Section 2）
+
+### 允许
+- 个人和商业项目中使用（无限数量）
+- 修改资源以适应需求
+- 在包含该素材的游戏/应用中进行销售和分发
+- 无需署名（但感谢署名）
+
+### 禁止
+- 转售源文件（PNG, JPG, EPS, AI等）或稍作修改的版本
+- 以其他终端用户可使用这些素材的方式再分发
+- 用于AI/ML训练
+
+## 原文访问
+完整条款：https://craftpix.net/file-licenses/ 第2节 "FREEBIE PRODUCTS"

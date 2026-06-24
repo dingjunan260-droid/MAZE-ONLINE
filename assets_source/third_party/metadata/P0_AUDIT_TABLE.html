@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P0 审核表（修正版） — 迷宫游戏外部素材第二轮</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 1500px; margin: 0 auto; padding: 20px; background: #faf8f5; color: #3a3226; }
+  h1 { color: #5a4a3a; border-bottom: 2px solid #c4a97d; padding-bottom: 8px; font-size: 22px; }
+  h2 { color: #6b5a4a; margin-top: 32px; font-size: 17px; border-left: 4px solid #c4a97d; padding-left: 10px; }
+  h3 { color: #6b5a4a; margin-top: 20px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 12.5px; }
+  th { background: #5a4a3a; color: #faf8f5; padding: 8px 6px; text-align: left; font-weight: 600; white-space: nowrap; }
+  td { padding: 7px 6px; border-bottom: 1px solid #d4c9b5; vertical-align: top; }
+  tr:nth-child(even) { background: #f0ebe0; }
+  .approved { background: #d4edda !important; }
+  .reference { background: #d6eaf8 !important; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 3px; font-size: 11px; font-weight: 600; }
+  .tag-cc0 { background: #28a745; color: #fff; }
+  .tag-ccby { background: #17a2b8; color: #fff; }
+  .tag-freebie { background: #fd7e14; color: #fff; }
+  .verdict-keep { color: #28a745; font-weight: 700; }
+  .verdict-e2e { color: #0d6efd; font-weight: 700; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 16px 0; }
+  .summary-card { background: #fff; border: 1px solid #d4c9b5; border-radius: 8px; padding: 12px; }
+  .summary-card h3 { margin: 0 0 4px; font-size: 12px; color: #8b7355; border: none; }
+  .summary-card .num { font-size: 26px; font-weight: 800; color: #5a4a3a; }
+  .download-no { color: #dc3545; font-weight: 600; }
+  .download-yes { color: #28a745; font-weight: 600; }
+  .notice { background: #fff3cd; border: 1px solid #ffc107; border-radius: 6px; padding: 12px 16px; margin: 12px 0; font-size: 13px; }
+  .notice strong { color: #856404; }
+  .pkg-header { background: #e8dcc8 !important; font-weight: 700; font-size: 13px; }
+  .e2e-section { background: #cce5ff; border: 2px solid #0d6efd; border-radius: 8px; padding: 16px; margin: 16px 0; }
+  .byline { font-size: 11px; color: #999; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<h1>P0 审核表（修正版） — 迷宫游戏外部素材第二轮</h1>
+<p>
+  生成时间：2026-06-22 22:29 | 
+  共 <strong>7</strong> 个包 / <strong>44</strong> 个独立资源 | 
+  全部 <span class="tag tag-cc0">license_verified</span> | 
+  下载状态：<span class="download-no">0/7 已下载</span>
+</p>
+
+<!-- ========== 统计摘要 ========== -->
+<div class="summary">
+  <div class="summary-card"><h3>总包数 (P0)</h3><div class="num">7</div></div>
+  <div class="summary-card"><h3>独立资源</h3><div class="num">44</div></div>
+  <div class="summary-card"><h3>CC0 包</h3><div class="num">5</div></div>
+  <div class="summary-card"><h3>CraftPix Freebie</h3><div class="num">1</div></div>
+  <div class="summary-card"><h3>CC BY 3.0</h3><div class="num">1</div></div>
+  <div class="summary-card"><h3>需署名</h3><div class="num">1 包</div></div>
+  <div class="summary-card"><h3>已下载</h3><div class="num" style="color:#dc3545">0</div></div>
+  <div class="summary-card"><h3>E2E验证</h3><div class="num" style="color:#0d6efd">3</div></div>
+  <div class="summary-card"><h3>平均风格匹配</h3><div class="num">4.7</div></div>
+</div>
+
+<!-- ========== 数量修正说明 ========== -->
+<div class="notice">
+  <strong>🔧 第二轮修正（2026-06-22 22:29）：</strong><br>
+  <strong>1. 包数 6→7：</strong>Kenney Furniture Kit 在上版审计表C节已列但 header 与 summary 中未计入，P0 批次实为 7 包。<br>
+  <strong>2. 资源数 29→44：</strong>A 表（直接使用资源）= 38（Particle Pack 12 + Light Masks 9 + Cartoon Smoke 5 + Game-icons 12）；B 表（3D 参考）= 6（Modular Outfits 4 + Homely House 1 + Furniture Kit 1），合计 44。<br>
+  <strong>3. by_status / by_license 全面重算：</strong>license_verified 9→8（多计 1 个）；on_hold 2→3（漏计 sprout_lands_ui_018）；CC0 8→12（重新逐条统计）；NonCommercial_Free 类别不存在→删除；CupNooble_Paid→合并入 Paid。<br>
+  <strong>4. 下载状态：</strong>7 个 P0 目录下仅有 .gitkeep + SOURCE.json，<em>无任何实际素材文件</em>。downloaded_package_count = 0。<br>
+  <strong>5. CraftPix 许可证：</strong>保持原始名称 "CraftPix Freebie License"，不得标为 CC0。<br>
+  <strong>6. 3D 包标记：</strong>Quaternius Modular Outfits / TinyTreats Homely House / Kenney Furniture Kit 均标为 threejs_reference + roomview_candidate，不得标为 maze2d_runtime。
+</div>
+
+<!-- ========== A. 完整审核表（直接使用资源，38个） ========== -->
+<h2>A. 直接使用资源审核表（38 个）</h2>
+<p style="font-size:12px; color:#888;">本表包含四个包的逐资源审核：Kenney Particle Pack / Kenney Light Masks / CraftPix Cartoon Smoke / Game-icons.net。第三列「下载」指原始 zip/svg 是否已下载到 raw/，当前全部为 "未下载"。</p>
+
+<table>
+<thead>
+<tr>
+  <th>#</th><th>Asset ID</th><th>来源包</th><th>下载</th><th>许可证</th><th>作者</th><th>推荐用途</th><th>风格</th><th>技术</th><th>调色</th><th>拆帧</th><th>判定</th>
+</tr>
+</thead>
+<tbody>
+
+<!-- === KENNEY PARTICLE PACK（12） === -->
+<tr class="pkg-header"><td colspan="12">Kenney Particle Pack — CC0 — 来源: kenney.nl/assets/particle-pack — 原始: 80×512x512 PNG精灵图 — 未下载</td></tr>
+<tr class="approved"><td>1</td><td>kenney_pp_soft_dust</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>soft_dust 移动粉尘</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-e2e">🔬 第一批E2E</td></tr>
+<tr class="approved"><td>2</td><td>kenney_pp_footstep_spark</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>footstep_spark 足迹星光</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>3</td><td>kenney_pp_selection_ring</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>selection_ring 选择环</td><td>5</td><td>5</td><td>是</td><td>否</td><td class="verdict-e2e">🔬 第一批E2E</td></tr>
+<tr class="approved"><td>4</td><td>kenney_pp_level_up_glow</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>level_up_glow 升级光效</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>5</td><td>kenney_pp_starcore_particles</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>starcore_particles 星尘</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>6</td><td>kenney_pp_shadow_trail</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>shadow_trail 暗影拖尾</td><td>4</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>7</td><td>kenney_pp_azure_flame_small</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>azure_flame_small 青焰</td><td>4</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>8</td><td>kenney_pp_coin_pickup</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>coin_pickup 金币</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>9</td><td>kenney_pp_star_pickup</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>star_pickup 星星</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-e2e">🔬 第一批E2E</td></tr>
+<tr class="approved"><td>10</td><td>kenney_pp_crystal_pickup</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>crystal_pickup 水晶</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>11</td><td>kenney_pp_reward_burst</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>reward_burst 奖励爆发</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>12</td><td>kenney_pp_victory_sparkle</td><td>Particle Pack</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>victory_sparkle 胜利星光</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+
+<!-- === KENNEY LIGHT MASKS（9） === -->
+<tr class="pkg-header"><td colspan="12">Kenney Light Masks — CC0 — 来源: kenney.nl/assets/light-masks — 原始: 150个光效遮罩PNG — 未下载</td></tr>
+<tr class="approved"><td>13</td><td>kenney_lm_patrol_gate_warning</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>patrol_gate_warning 警告脉冲</td><td>4</td><td>4</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>14</td><td>kenney_lm_patrol_gate_move_trail</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>patrol_gate_move_trail 移动拖尾</td><td>4</td><td>4</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>15</td><td>kenney_lm_patrol_gate_impact</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>patrol_gate_impact 撞击闪光</td><td>4</td><td>4</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>16</td><td>kenney_lm_timer_wall_pulse</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>timer_wall_pulse 计时脉冲</td><td>4</td><td>4</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>17</td><td>kenney_lm_timer_wall_dissolve</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>timer_wall_dissolve 溶解光效</td><td>4</td><td>4</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>18</td><td>kenney_lm_goal_gate_activation</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>goal_gate_activation 出口激活</td><td>5</td><td>4</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>19</td><td>kenney_lm_selection_ring</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>selection_ring 选择光环</td><td>5</td><td>5</td><td>否</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>20</td><td>kenney_lm_level_up_glow</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>level_up_glow 升级光环</td><td>5</td><td>5</td><td>否</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>21</td><td>kenney_lm_body_aura</td><td>Light Masks</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>body_aura 身体光环</td><td>5</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+
+<!-- === CRAFTPIX CARTOON SMOKE（5） === -->
+<tr class="pkg-header"><td colspan="12">CraftPix Cartoon Smoke — CraftPix Freebie License（非CC0）— 来源: craftpix.net/freebies/free-cartoon-smoke-effects-asset-pack/ — 原始: AI/EPS/PNG 6类 — 未下载</td></tr>
+<tr class="approved"><td>22</td><td>craftpix_soft_dust</td><td>Cartoon Smoke</td><td class="download-no">未下载</td><td><span class="tag tag-freebie">Freebie</span></td><td>CraftPix</td><td>soft_dust 柔和烟雾（classic_smoke→重着色）</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>23</td><td>craftpix_shadow_trail</td><td>Cartoon Smoke</td><td class="download-no">未下载</td><td><span class="tag tag-freebie">Freebie</span></td><td>CraftPix</td><td>shadow_trail 暗影拖尾（smoke_blow→暗紫灰）</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>24</td><td>craftpix_azure_flame</td><td>Cartoon Smoke</td><td class="download-no">未下载</td><td><span class="tag tag-freebie">Freebie</span></td><td>CraftPix</td><td>azure_flame_small 青焰（chemical_smoke→青蓝）</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>25</td><td>craftpix_gate_move_trail</td><td>Cartoon Smoke</td><td class="download-no">未下载</td><td><span class="tag tag-freebie">Freebie</span></td><td>CraftPix</td><td>patrol_gate_move_trail 门移动烟（smoke_blow→变体）</td><td>5</td><td>5</td><td>否</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>26</td><td>craftpix_dream_veil_mist</td><td>Cartoon Smoke</td><td class="download-no">未下载</td><td><span class="tag tag-freebie">Freebie</span></td><td>CraftPix</td><td>dream_veil_mist 梦境薄雾（spell_smoke→梦境紫）</td><td>5</td><td>5</td><td>是</td><td>是</td><td class="verdict-keep">✅ 保留</td></tr>
+
+<!-- === GAME-ICONS.NET（12） === -->
+<tr class="pkg-header"><td colspan="12">Game-icons.net（精选12图标）— CC BY 3.0（需逐图标署名）— 来源: game-icons.net — 原始: SVG — 未下载</td></tr>
+<tr class="approved"><td>27</td><td>gi_coin</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Delapouite</td><td>coin_pickup 金币图标</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>28</td><td>gi_star</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Lorc</td><td>star_pickup 星星图标</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>29</td><td>gi_crystal</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Lorc</td><td>crystal_pickup 水晶图标</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>30</td><td>gi_key</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Lorc</td><td>key_pickup 钥匙图标</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>31</td><td>gi_shield</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>sbed</td><td>shield_aura 护盾图标</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>32</td><td>gi_treasure</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Delapouite</td><td>reward_burst 宝箱图标</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>33</td><td>gi_portal</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Lorc</td><td>goal_gate_activation 传送门</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>34</td><td>gi_compass</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Delapouite</td><td>compass_badge 指南针徽章</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>35</td><td>gi_hat</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Delapouite</td><td>explorer_hat 探险帽参考</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>36</td><td>gi_crown</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Lorc</td><td>flower_crown 花冠参考</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>37</td><td>gi_backpack</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Delapouite</td><td>small_backpack 背包参考</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="approved"><td>38</td><td>gi_timer</td><td>Game-icons</td><td class="download-no">未下载</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>Lorc</td><td>timer_wall 计时器图标</td><td>4</td><td>5</td><td>是</td><td>否</td><td class="verdict-keep">✅ 保留</td></tr>
+
+</tbody>
+</table>
+
+<!-- ========== B. 3D 参考包（6个资源） ========== -->
+<h2>B. 3D 参考资源（6 个，标记 threejs_reference / roomview_candidate，非 maze2d_runtime）</h2>
+<p style="font-size:12px; color:#888;">以下全部标记为设计参考或 Three.js 候选，<strong>不得标记为 maze2d_runtime</strong>。下载后仅归档、不解帧、不写入 runtime。</p>
+
+<table>
+<thead>
+<tr><th>#</th><th>Asset ID</th><th>来源包</th><th>下载</th><th>许可证</th><th>作者</th><th>标记</th><th>用途</th><th>判定</th></tr>
+</thead>
+<tbody>
+<!-- Quaternius Modular Outfits（4） -->
+<tr class="pkg-header"><td colspan="9">Quaternius Modular Character Outfits — CC0 — 来源: quaternius.com — 原始: FBX/GLTF/Blend — 未下载</td></tr>
+<tr class="reference"><td>39</td><td>quaternius_explorer_hat</td><td>Modular Outfits</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Quaternius</td><td>threejs_reference, design_reference</td><td>探险帽3D结构参考（head槽）</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="reference"><td>40</td><td>quaternius_flower_crown</td><td>Modular Outfits</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Quaternius</td><td>design_reference</td><td>花冠设计参考（head槽）</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="reference"><td>41</td><td>quaternius_small_backpack</td><td>Modular Outfits</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Quaternius</td><td>threejs_reference, design_reference</td><td>背包3D结构参考（back槽）</td><td class="verdict-keep">✅ 保留</td></tr>
+<tr class="reference"><td>42</td><td>quaternius_star_hairpin</td><td>Modular Outfits</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Quaternius</td><td>design_reference</td><td>星形发夹设计参考（head槽）</td><td class="verdict-keep">✅ 保留</td></tr>
+
+<!-- TinyTreats Homely House（1） -->
+<tr class="pkg-header"><td colspan="9">TinyTreats Homely House — CC0 — 来源: GitHub TinyTreats-Game-Assets — 原始: OBJ/FBX/GLTF 16+模型 — 未下载</td></tr>
+<tr class="reference"><td>43</td><td>tinytreats_lobby_house</td><td>Homely House</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>TinyTreats</td><td>threejs_reference, roomview_candidate</td><td>Three.js大厅小屋场景（小屋/栅栏/树木/装饰）</td><td class="verdict-keep">✅ 保留</td></tr>
+
+<!-- Kenney Furniture Kit（1） -->
+<tr class="pkg-header"><td colspan="9">Kenney Furniture Kit — CC0 — 来源: kenney.nl/assets/furniture-kit — 原始: FBX/GLTF/OBJ 140模型 — 未下载</td></tr>
+<tr class="reference"><td>44</td><td>kenney_3d_furniture</td><td>Furniture Kit</td><td class="download-no">未下载</td><td><span class="tag tag-cc0">CC0</span></td><td>Kenney</td><td>threejs_reference, roomview_candidate</td><td>Three.js大厅3D家具（桌椅/床/柜子）</td><td class="verdict-keep">✅ 保留</td></tr>
+</tbody>
+</table>
+
+<!-- ========== C. Game-icons.net 逐图标署名明细（12图标） ========== -->
+<h2>C. Game-icons.net — 逐图标署名明细（CC BY 3.0）</h2>
+<p style="font-size:12px; color:#888;">根据 CC BY 3.0 要求，每个图标需独立署名。以下为 12 个 P0 精选图标的完整信息。署名格式：「Icons by {author}. Available on https://game-icons.net」</p>
+
+<table>
+<thead>
+<tr><th>#</th><th>Asset ID</th><th>图标名称</th><th>作者</th><th>作者主页</th><th>图标页面 URL</th><th>CC BY 3.0 署名文本</th><th>用途</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>gi_coin</td><td>cash</td><td>Delapouite</td><td>delapouite.com</td><td>https://game-icons.net/1x1/delapouite/cash.html</td><td>Icons by Delapouite. Available on https://game-icons.net</td><td>coin_pickup 收集物图标</td></tr>
+<tr><td>2</td><td>gi_star</td><td>star-swirl</td><td>Lorc</td><td>lorcblog.blogspot.com</td><td>https://game-icons.net/1x1/lorc/star-swirl.html</td><td>Icons by Lorc. Available on https://game-icons.net</td><td>star_pickup / victory_sparkle</td></tr>
+<tr><td>3</td><td>gi_crystal</td><td>crystal-cluster</td><td>Lorc</td><td>lorcblog.blogspot.com</td><td>https://game-icons.net/1x1/lorc/crystal-cluster.html</td><td>Icons by Lorc. Available on https://game-icons.net</td><td>crystal_pickup 收集物图标</td></tr>
+<tr><td>4</td><td>gi_key</td><td>key</td><td>Lorc</td><td>lorcblog.blogspot.com</td><td>https://game-icons.net/1x1/lorc/key.html</td><td>Icons by Lorc. Available on https://game-icons.net</td><td>key_pickup / 库存图标</td></tr>
+<tr><td>5</td><td>gi_shield</td><td>shield</td><td>sbed</td><td>opengameart.org</td><td>https://game-icons.net/1x1/sbed/shield.html</td><td>Icons by sbed. Available on https://game-icons.net</td><td>shield_aura / 装备槽图标</td></tr>
+<tr><td>6</td><td>gi_treasure</td><td>treasure-map</td><td>Delapouite</td><td>delapouite.com</td><td>https://game-icons.net/1x1/delapouite/treasure-map.html</td><td>Icons by Delapouite. Available on https://game-icons.net</td><td>reward_burst / 宝箱图标</td></tr>
+<tr><td>7</td><td>gi_portal</td><td>portal</td><td>Lorc</td><td>lorcblog.blogspot.com</td><td>https://game-icons.net/1x1/lorc/portal.html</td><td>Icons by Lorc. Available on https://game-icons.net</td><td>goal_gate_activation 传送门图标</td></tr>
+<tr><td>8</td><td>gi_compass</td><td>compass</td><td>Delapouite</td><td>delapouite.com</td><td>https://game-icons.net/1x1/delapouite/compass.html</td><td>Icons by Delapouite. Available on https://game-icons.net</td><td>compass_badge 徽章图标</td></tr>
+<tr><td>9</td><td>gi_hat</td><td>wizard-face</td><td>Delapouite</td><td>delapouite.com</td><td>https://game-icons.net/1x1/delapouite/wizard-face.html</td><td>Icons by Delapouite. Available on https://game-icons.net</td><td>explorer_hat 可穿戴参考</td></tr>
+<tr><td>10</td><td>gi_crown</td><td>laurel-crown</td><td>Lorc</td><td>lorcblog.blogspot.com</td><td>https://game-icons.net/1x1/lorc/laurel-crown.html</td><td>Icons by Lorc. Available on https://game-icons.net</td><td>flower_crown / victory_sparkle</td></tr>
+<tr><td>11</td><td>gi_backpack</td><td>backpack</td><td>Delapouite</td><td>delapouite.com</td><td>https://game-icons.net/1x1/delapouite/backpack.html</td><td>Icons by Delapouite. Available on https://game-icons.net</td><td>small_backpack / 库存图标</td></tr>
+<tr><td>12</td><td>gi_timer</td><td>hourglass</td><td>Lorc</td><td>lorcblog.blogspot.com</td><td>https://game-icons.net/1x1/lorc/hourglass.html</td><td>Icons by Lorc. Available on https://game-icons.net</td><td>timer_wall 计时器图标</td></tr>
+</tbody>
+</table>
+
+<!-- ========== D. 第一批端到端验证资源（3个） ========== -->
+<div class="e2e-section">
+<h2 style="margin-top:0;">D. 第一批端到端验证资源（3 个）</h2>
+<p style="font-size:13px; margin-bottom:12px;">
+  从 Kenney Particle Pack 中选出 3 个资源作为第一批端到端（E2E）验证管线：下载→解压→拆帧→调色→输出→验证。其余 41 个资源暂不处理。
+</p>
+<table>
+<thead>
+<tr><th>#</th><th>Asset ID</th><th>来源</th><th>原始格式</th><th>目标尺寸</th><th>目标色</th><th>管线步骤</th><th>验证标准</th></tr>
+</thead>
+<tbody>
+<tr style="background:#cce5ff;">
+  <td>1</td><td><strong>kenney_pp_soft_dust</strong></td><td>Particle Pack (80×512x512)</td><td>PNG 精灵图→单帧PNG</td><td>60×60</td><td>奶油白 #faf8f5</td><td>下载zip→解压→定位soft_dust精灵→裁剪→缩放→调色→输出PNG</td><td>透明通道完好、尺寸60×60、色值容差≤5</td>
+</tr>
+<tr style="background:#cce5ff;">
+  <td>2</td><td><strong>kenney_pp_star_pickup</strong></td><td>Particle Pack (80×512x512)</td><td>PNG 精灵图→单帧PNG</td><td>64×64</td><td>金黄色 #d4a843</td><td>下载zip→解压→定位star_pickup精灵→裁剪→缩放→调色→输出PNG</td><td>透明通道完好、尺寸64×64、色值容差≤5</td>
+</tr>
+<tr style="background:#cce5ff;">
+  <td>3</td><td><strong>kenney_pp_selection_ring</strong></td><td>Particle Pack (80×512x512)</td><td>PNG 精灵图→单帧PNG</td><td>96×96</td><td>青蓝色 #40c4c8</td><td>下载zip→解压→定位selection_ring精灵→裁剪→缩放→调色→输出PNG</td><td>透明通道完好、尺寸96×96、色值容差≤5</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size:12px; color:#666; margin-top:8px;">
+  <strong>E2E 管线完成后更新：</strong>relative_path, file_size, sha256, 可打开状态, 实际包含资源数 → 写入各对应 SOURCE.json 和 candidates.json。
+</p>
+</div>
+
+<!-- ========== E. 许可证复核摘要 ========== -->
+<h2>E. 第二轮许可证复核摘要（7 包已核验）</h2>
+
+<table>
+<thead>
+<tr><th>#</th><th>包名</th><th>许可证</th><th>逐页核验</th><th>商用</th><th>修改</th><th>署名</th><th>再分发限制</th><th>下载状态</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Kenney Particle Pack</td><td><span class="tag tag-cc0">CC0 1.0</span></td><td>✅ kenney.nl/assets/particle-pack</td><td>✅</td><td>✅</td><td>不需要</td><td>无</td><td class="download-no">未下载</td></tr>
+<tr><td>2</td><td>Kenney Light Masks</td><td><span class="tag tag-cc0">CC0 1.0</span></td><td>✅ kenney.nl/assets/light-masks</td><td>✅</td><td>✅</td><td>不需要</td><td>无</td><td class="download-no">未下载</td></tr>
+<tr><td>3</td><td>Kenney Furniture Kit</td><td><span class="tag tag-cc0">CC0 1.0</span></td><td>✅ kenney.nl/assets/furniture-kit</td><td>✅</td><td>✅</td><td>不需要</td><td>无</td><td class="download-no">未下载</td></tr>
+<tr><td>4</td><td>CraftPix Cartoon Smoke</td><td><span class="tag tag-freebie">CraftPix Freebie License</span></td><td>✅ craftpix.net/file-licenses/ §2</td><td>✅</td><td>✅</td><td>不需要</td><td>禁止转售源文件</td><td class="download-no">未下载</td></tr>
+<tr><td>5</td><td>Quaternius Modular Outfits</td><td><span class="tag tag-cc0">CC0 1.0</span></td><td>✅ FAQ + LicenseOrg guide</td><td>✅</td><td>✅</td><td>不需要</td><td>无</td><td class="download-no">未下载</td></tr>
+<tr><td>6</td><td>Game-icons.net (12选)</td><td><span class="tag tag-ccby">CC BY 3.0</span></td><td>✅ game-icons.net/about.html</td><td>✅</td><td>✅</td><td>必须（逐图标）</td><td>无</td><td class="download-no">未下载</td></tr>
+<tr><td>7</td><td>Tiny Treats Homely House</td><td><span class="tag tag-cc0">CC0 1.0</span></td><td>✅ GitHub README + LICENSE.txt</td><td>✅</td><td>✅</td><td>不需要</td><td>无</td><td class="download-no">未下载</td></tr>
+</tbody>
+</table>
+
+<!-- ========== F. 7 个 P0 包的文件级状态 ========== -->
+<h2>F. 7 个 P0 包 — raw/ 目录实际文件清单</h2>
+<p style="font-size:12px; color:#888;">raw/ 下每个包目录当前仅含 .gitkeep + SOURCE.json，尚无实际素材文件。</p>
+
+<table>
+<thead>
+<tr><th>#</th><th>包 ID</th><th>raw/ 相对路径</th><th>SOURCE.json</th><th>LICENSE.txt</th><th>实际素材文件数</th><th>SHA-256</th><th>可打开</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>kenney_particle_pack</td><td>raw/kenney/particle-pack/</td><td>✅ 1481 B</td><td>✅ licenses/kenney/particle-pack/LICENSE.txt</td><td style="color:#dc3545; font-weight:700;">0</td><td>PENDING</td><td>N/A</td></tr>
+<tr><td>2</td><td>kenney_light_masks</td><td>raw/kenney/light-masks/</td><td>✅ 1427 B</td><td>✅ licenses/kenney/light-masks/LICENSE.txt</td><td style="color:#dc3545; font-weight:700;">0</td><td>PENDING</td><td>N/A</td></tr>
+<tr><td>3</td><td>kenney_furniture_kit</td><td>raw/kenney/furniture-kit/</td><td>✅ 1190 B</td><td>✅ licenses/kenney/furniture-kit/LICENSE.txt</td><td style="color:#dc3545; font-weight:700;">0</td><td>PENDING</td><td>N/A</td></tr>
+<tr><td>4</td><td>craftpix_cartoon_smoke_effects</td><td>raw/craftpix/cartoon-smoke-effects/</td><td>✅ 1794 B</td><td>✅ licenses/craftpix/cartoon-smoke-effects/LICENSE.txt</td><td style="color:#dc3545; font-weight:700;">0</td><td>PENDING</td><td>N/A</td></tr>
+<tr><td>5</td><td>quaternius_modular_character_outfits</td><td>raw/quaternius/modular-character-outfits-fantasy/</td><td>✅ 1954 B</td><td>✅ licenses/quaternius/modular-character-outfits-fantasy/LICENSE.txt</td><td style="color:#dc3545; font-weight:700;">0</td><td>PENDING</td><td>N/A</td></tr>
+<tr><td>6</td><td>game_icons_selected</td><td>raw/game-icons/selected/</td><td>✅ 4561 B</td><td>✅ licenses/game-icons/selected/LICENSE.txt</td><td style="color:#dc3545; font-weight:700;">0</td><td>PENDING</td><td>N/A</td></tr>
+<tr><td>7</td><td>tinytreats_homely_house</td><td>raw/tinytreats/homely-house/</td><td>✅ 1944 B</td><td>✅ licenses/tinytreats/homely-house/LICENSE.txt</td><td style="color:#dc3545; font-weight:700;">0</td><td>PENDING</td><td>N/A</td></tr>
+</tbody>
+</table>
+
+<!-- ========== G. 非P0候选状态 ========== -->
+<h2>G. 非P0候选状态（第二轮后，14个）</h2>
+
+<table>
+<thead>
+<tr><th>#</th><th>Asset ID</th><th>名称</th><th>状态</th><th>许可证</th><th>原因</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>kenney_ui_pack_adventure_002</td><td>UI Pack - Adventure</td><td>discovered</td><td>CC0</td><td>第二轮未选入P0</td></tr>
+<tr><td>2</td><td>kenney_tiny_town_003</td><td>Tiny Town</td><td>discovered</td><td>CC0</td><td>第二轮未选入P0</td></tr>
+<tr><td>3</td><td>kenney_roguelike_characters_004</td><td>Roguelike Characters</td><td>discovered</td><td>CC0</td><td>像素风不匹配</td></tr>
+<tr><td>4</td><td>oga_cozy_asset_pack_007</td><td>Cozy Asset Pack 1.0</td><td>license_verified</td><td>OGA Custom Free</td><td>16x16像素偏小，非P0（已核验许可证）</td></tr>
+<tr><td>5</td><td>gameart2d_fantasy_gui_009</td><td>Fantasy Game GUI</td><td>discovered</td><td>GameArt2D Free</td><td>第二轮未选入P0</td></tr>
+<tr><td>6</td><td>quaternius_fantasy_props_011</td><td>Fantasy Props MegaKit</td><td>discovered</td><td>CC0</td><td>第二轮未选入P0</td></tr>
+<tr><td>7</td><td>freepixel_art_014</td><td>FreePixel.art</td><td>on_hold</td><td>CC0 (claimed)</td><td>许可含糊+像素风</td></tr>
+<tr><td>8</td><td>raven_fantasy_icons_015</td><td>Raven Fantasy Icons</td><td>on_hold</td><td>ClockworkRaven Custom</td><td>禁止再分发+像素风</td></tr>
+<tr><td>9</td><td>kenmi_cute_fantasy_rpg_016</td><td>Cute Fantasy RPG</td><td>discovered</td><td>Paid</td><td>需付费$3.99</td></tr>
+<tr><td>10</td><td>cupnooble_sprout_lands_017</td><td>Sprout Lands</td><td>discovered</td><td>Paid</td><td>需付费$3.99</td></tr>
+<tr><td>11</td><td>sprout_lands_ui_018</td><td>Sprout Lands UI</td><td>on_hold</td><td>TBD</td><td>许可未确认+未完成</td></tr>
+<tr><td>12</td><td>kenney_game_icons_019</td><td>Game Icons</td><td>discovered</td><td>CC0</td><td>第二轮未选入P0</td></tr>
+<tr><td>13</td><td>kenney_board_game_icons_020</td><td>Board Game Icons</td><td>discovered</td><td>CC0</td><td>第二轮未选入P0</td></tr>
+<tr><td>14</td><td>kenney_minimap_pack_021</td><td>Minimap Pack</td><td>discovered</td><td>CC0</td><td>第二轮未选入P0</td></tr>
+</tbody>
+</table>
+
+<hr style="margin:30px 0 12px;">
+<p class="byline">
+  修正版 | 生成时间 2026-06-22 22:29 | package_count=21 | license_verified=8 | downloaded=0 | P0=7包/44资源 | E2E=3 | reference_only=3包6资源<br>
+  约束：不写 runtime、不改代码、不提交 Git、不让 Codex 批量处理。CraftPix 保持「CraftPix Freebie License」原始名称。Quaternius/Furniture Kit/Homely House 保持 threejs_reference + roomview_candidate。
+</p>
+
+</body>
+</html>

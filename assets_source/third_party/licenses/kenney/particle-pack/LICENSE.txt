@@ -1,0 +1,21 @@
+# Particle Pack — 许可证记录
+
+## 基本
+- 包名：Particle Pack
+- 作者：Kenney (kenney.nl)
+- 来源URL：https://kenney.nl/assets/particle-pack
+- 访问日期：2026-06-22
+
+## 许可证
+- 名称：Creative Commons Zero (CC0) 1.0 Universal
+- URL：https://creativecommons.org/publicdomain/zero/1.0/
+- 商用：允许
+- 修改：允许
+- 署名：不需要
+- 相同许可发布：不需要
+- 再分发限制：无
+
+## 原文
+参见 https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+CC0 1.0 Universal 是一份公共领域奉献声明。版权持有人在法律允许的最大范围内放弃所有版权及相关权利。任何人都可以复制、修改、分发和执行作品，甚至用于商业目的，无需征求许可。

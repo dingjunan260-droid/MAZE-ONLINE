@@ -1,0 +1,78 @@
+{
+  "id": "patrol_gate",
+  "display_name": "巡逻石门",
+  "display_name_en": "Patrol Gate",
+  "type": "moving_obstacle",
+  "description": "沿预设巡逻路径往返移动的石门障碍，对碰撞到的玩家造成步数惩罚。具有五种运行时状态（含方向区分）。",
+  "version": "1.0.0",
+  "states": [
+    {
+      "id": "idle",
+      "name": "静止",
+      "description": "核心青蓝呼吸发光，停在巡逻路径上",
+      "core_color": "#00f0ff",
+      "glow_color": "#4ecdc4"
+    },
+    {
+      "id": "warning",
+      "name": "警告",
+      "description": "金色核心快速闪烁，预示即将移动",
+      "core_color": "#f5c842",
+      "glow_color": "#f5a742",
+      "duration_ms": 800
+    },
+    {
+      "id": "move_horizontal",
+      "name": "水平移动",
+      "description": "红色核心，沿水平巡逻路径推进",
+      "core_color": "#f06060",
+      "glow_color": "#e04040",
+      "speed_cells_per_second": 1.0
+    },
+    {
+      "id": "move_vertical",
+      "name": "垂直移动",
+      "description": "红色核心，沿垂直巡逻路径推进",
+      "core_color": "#f06060",
+      "glow_color": "#e04040",
+      "speed_cells_per_second": 1.0
+    },
+    {
+      "id": "blocked_hit",
+      "name": "阻塞·撞击",
+      "description": "核心熄灭，结构裂纹，撞击闪光消散中",
+      "core_color": "#6b5b45",
+      "glow_color": "#8b7355"
+    }
+  ],
+  "art_status": "concept_ready",
+  "runtime_status": "pending",
+  "prototype_assets": {
+    "path": "prototype/",
+    "spec": "prototype/SPEC.md",
+    "states": {
+      "idle": "prototype/idle.svg",
+      "warning": "prototype/warning.svg",
+      "move_horizontal": "prototype/move_horizontal.svg",
+      "move_vertical": "prototype/move_vertical.svg",
+      "blocked_hit": "prototype/blocked_hit.svg"
+    },
+    "isometric": "pending",
+    "png_export": "pending",
+    "webp_export": "pending"
+  },
+  "runtime_assets": {
+    "sprite_sheet": null,
+    "config": null
+  },
+  "design_reference": "design/patrol_gate_concept.svg",
+  "design_reference_gemini": "design/patrol_gate_concept_gemini.jpg",
+  "design_prompt_zh": "一张专业游戏生产设定板，主题为"巡航石门（Patrol Gate）"移动障碍物。适用于2D迷宫、Room View 和未来 Three.js 低模版本。画面包含：正视图、侧视图、45度视角、小型 top-down isometric 迷宫视图、小型 Room View 视图；状态分解包括 idle、warning、move horizontal、move vertical、blocked hit；材质配色板包含石材、金属边框、青蓝能量核心；特效样例包含方向流光、短拖尾、预警闪烁。整体为白底、分区清晰、生产用技术设定图，不要做成海报。",
+  "design_prompt_en": "A professional game production design sheet for a moving obstacle called \"Patrol Gate\" for a maze game. Include front view, side view, 45-degree view, a top-down isometric gameplay vignette, and a room-view vignette. Show state breakdowns for idle, warning, move horizontal, move vertical, and blocked hit. Include a material palette with stone, metal trim, and a cyan-blue energy core. Add small FX samples such as directional light flow, short motion trails, and warning flashes. Clean white background, organized technical concept sheet, not a poster.",
+  "meta_source": "Gemini (concept-approved)",
+  "category": "moving_obstacle",
+  "theme": ["classic", "maze_garden"],
+  "skill_interaction": [],
+  "created_at": "2026-06-22",
+  "updated_at": "2026-06-22T18:00"
+}

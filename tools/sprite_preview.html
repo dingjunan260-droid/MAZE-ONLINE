@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MazeOnline Sprite Preview</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 20px; background: #111827; color: #e5e7eb; }
+    main { max-width: 760px; margin: auto; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 16px; }
+    label { display: grid; gap: 5px; font-size: 13px; }
+    button, select, input { min-height: 34px; border: 1px solid #475569; background: #1f2937; color: inherit; padding: 5px 9px; }
+    .stage { display: grid; place-items: center; min-height: 430px; border: 1px solid #475569; overflow: auto; }
+    .stage.light { background: #eef2f7; }
+    .stage.dark { background: #111827; }
+    .stage.maze { background: repeating-linear-gradient(90deg,#263449 0 48px,#dbeafe 48px 96px), repeating-linear-gradient(0deg,transparent 0 48px,rgba(255,255,255,.14) 48px 50px); }
+    canvas { image-rendering: pixelated; }
+    .status { margin-top: 12px; color: #93c5fd; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>角色条带预览</h1>
+  <div class="controls">
+    <label>96×96 条带<input id="file" type="file" accept="image/png"></label>
+    <label>动作<select id="action"><option value="idle">idle 0–1</option><option value="walk">walk 2–5</option></select></label>
+    <label>FPS<input id="fps" type="range" min="1" max="16" value="8"><output id="fps-value">8</output></label>
+    <label>放大<select id="scale"><option>1</option><option selected>2</option><option>4</option></select></label>
+    <label>背景<select id="background"><option value="light">浅色</option><option value="dark">深色</option><option value="maze">迷宫</option></select></label>
+    <button id="toggle" type="button">暂停</button>
+    <button id="previous" type="button">上一帧</button>
+    <button id="next" type="button">下一帧</button>
+  </div>
+  <div id="stage" class="stage light"><canvas id="canvas" width="192" height="192"></canvas></div>
+  <div id="status" class="status">请选择 processed/aria_south_96.png · 当前帧 0</div>
+</main>
+<script>
+  const canvas = document.querySelector('#canvas');
+  const context = canvas.getContext('2d');
+  const image = new Image();
+  const defaultSprite = new URLSearchParams(location.search).get('src') || '../assets_source/characters/default_female/maze2d/S/processed/aria_south_96.png';
+  const state = { frame: 0, playing: true, last: 0, loaded: false };
+  const actionFrames = { idle: [0, 1], walk: [2, 3, 4, 5] };
+  const controls = Object.fromEntries(['file','action','fps','fps-value','scale','background','toggle','previous','next','stage','status'].map(id => [id, document.getElementById(id)]));
+  function activeFrames() { return actionFrames[controls.action.value]; }
+  function draw() {
+    const scale = Number(controls.scale.value);
+    canvas.width = 96 * scale; canvas.height = 96 * scale;
+    context.imageSmoothingEnabled = false;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    if (state.loaded) context.drawImage(image, state.frame * 96, 0, 96, 96, 0, 0, canvas.width, canvas.height);
+    context.strokeStyle = '#ef4444'; context.lineWidth = Math.max(1, scale / 2);
+    context.beginPath();
+    context.moveTo(48 * scale - 5, 96 * scale - 1); context.lineTo(48 * scale + 5, 96 * scale - 1);
+    context.moveTo(48 * scale, 96 * scale - 6); context.lineTo(48 * scale, 96 * scale);
+    context.stroke();
+    controls.status.textContent = `${state.loaded ? '已加载' : '请选择 processed/aria_south_96.png'} · ${controls.action.value} · 当前帧 ${state.frame} · 锚点 (0.5, 1.0)`;
+  }
+  function selectFrame(delta) {
+    const frames = activeFrames();
+    const position = Math.max(0, frames.indexOf(state.frame));
+    state.frame = frames[(position + delta + frames.length) % frames.length]; draw();
+  }
+  function tick(time) {
+    const interval = 1000 / Number(controls.fps.value);
+    if (state.playing && time - state.last >= interval) { selectFrame(1); state.last = time; }
+    requestAnimationFrame(tick);
+  }
+  controls.file.addEventListener('change', () => { const file = controls.file.files[0]; if (file) image.src = URL.createObjectURL(file); });
+  image.addEventListener('load', () => { if (image.width !== 576 || image.height !== 96) return alert('需要 576×96 的六帧条带'); state.loaded = true; draw(); });
+  controls.action.addEventListener('change', () => { state.frame = activeFrames()[0]; draw(); });
+  controls.fps.addEventListener('input', () => { controls['fps-value'].value = controls.fps.value; });
+  controls.scale.addEventListener('change', draw);
+  controls.background.addEventListener('change', () => { controls.stage.className = `stage ${controls.background.value}`; });
+  controls.toggle.addEventListener('click', () => { state.playing = !state.playing; controls.toggle.textContent = state.playing ? '暂停' : '播放'; });
+  controls.previous.addEventListener('click', () => { state.playing = false; controls.toggle.textContent = '播放'; selectFrame(-1); });
+  controls.next.addEventListener('click', () => { state.playing = false; controls.toggle.textContent = '播放'; selectFrame(1); });
+  image.src = defaultSprite;
+  draw(); requestAnimationFrame(tick);
+</script>
+</body>
+</html>

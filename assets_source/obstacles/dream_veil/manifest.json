@@ -1,0 +1,49 @@
+{
+  "id": "dream_veil",
+  "display_name": "梦境薄幕",
+  "display_name_en": "Dream Veil",
+  "category": "dream_barrier",
+  "theme": ["dream_labyrinth"],
+  "description": "梦境迷宫专属障碍，半透明星尘幕墙，偏软偏神秘。可穿越/可封闭，与 Shadow_Slip 技能关联。",
+  "version": "1.0.0",
+  "states": [
+    {
+      "id": "idle",
+      "name": "静止",
+      "description": "柔和发光的半透明薄幕，星尘缓慢飘浮，梦境裂纹微光流动",
+      "color": "半透明紫蓝+星尘",
+      "effect": "星尘飘浮+微光流动"
+    },
+    {
+      "id": "pulse",
+      "name": "脉动",
+      "description": "幕墙周期性亮度增强，边界粒扩散，预示状态变化",
+      "color": "增强发光",
+      "effect": "脉冲呼吸+粒扩散",
+      "duration_ms": 1000
+    },
+    {
+      "id": "passable",
+      "name": "可穿越",
+      "description": "幕墙出现裂缝/洞口，星尘加速流向洞口边缘，玩家可安全通过",
+      "color": "裂口+星尘流",
+      "effect": "裂口形成+星尘加速流动"
+    },
+    {
+      "id": "sealed",
+      "name": "封闭",
+      "description": "幕墙密度增强至不透明，裂纹愈合，不可穿越",
+      "color": "增稠不透明",
+      "effect": "裂纹愈合+密度增强"
+    }
+  ],
+  "skill_interaction": ["shadow_slip"],
+  "art_status": "concept_pending",
+  "runtime_status": "pending",
+  "prototype_assets": { "path": "prototype/", "states": {}, "note": "待制作四态 SVG 原型 + 星尘流动特效" },
+  "design_reference": null,
+  "design_prompt_zh": "一张专业游戏生产设定板，主题为"梦境薄幕（Dream Veil）"。这是一种梦境迷宫中的半透明障碍。画面应包含正视图、侧视图、45度视角、迷宫俯视斜45度小图；状态包括 idle、pulse、passable、sealed；材质表现为柔和半透明薄幕、星尘粒子、梦境裂纹与微光流动；附带色板和特效小样。整体为白底、技术设定图，而非宣传海报。",
+  "design_prompt_en": "A professional game production design sheet for a \"Dream Veil\", a semi-transparent dream barrier used in a dream labyrinth. Include front, side, and 45-degree views, plus a top-down isometric gameplay vignette. Show the states idle, pulse, passable, and sealed. The material should feel soft, translucent, and dreamlike, with star dust particles, subtle cracks, and flowing light. Include a color palette and a few FX samples. White background, organized production sheet, not a poster.",
+  "created_at": "2026-06-22",
+  "updated_at": "2026-06-22T18:00"
+}

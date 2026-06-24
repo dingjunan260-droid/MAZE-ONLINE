@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "asset_type": "character_lobby_actions",
+  "image": "lobby_actions.webp",
+  "frame": {
+    "width": 128,
+    "height": 128
+  },
+  "sheet": {
+    "width": 512,
+    "height": 512,
+    "columns": 4,
+    "rows": 4
+  },
+  "anchor": {
+    "x": 0.5,
+    "y": 1.0
+  },
+  "frames": {
+    "valid": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    "empty": [13, 14, 15]
+  },
+  "actions": {
+    "idle": [0, 1],
+    "walk_left": [2, 3],
+    "walk_right": [4, 5],
+    "sit_sofa": [6],
+    "collect_starlight": [7],
+    "coin_obtain": [8],
+    "chat_happy": [9],
+    "chat_confused": [10],
+    "ready": [11],
+    "victory": [12]
+  }
+}

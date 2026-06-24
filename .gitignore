@@ -1,0 +1,63 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.out
+*.err
+
+.env
+*.env
+*.env.*
+*.db
+*.sqlite3
+*.sqlite
+
+saves/
+achievements.json
+leaderboard.json
+
+.vscode/
+.idea/
+node_modules/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local desktop / agent state
+.agents/
+.codex/
+.git_commit_msg.txt
+
+# Local tunnels and binaries
+ngrok.exe
+*.exe
+
+# Local runtime scratch files
+render_check*/
+docx_render_check*/
+report_assets/
+tmp/
+temp/
+server.js
+tools/rewrite_training_report.py
+
+# Raw AI-generated character work files
+assets_source/**/incoming/
+assets_source/**/*.psd
+assets_source/**/*.kra
+assets_source/**/*.aseprite
+assets_source/**/*.tmp
+assets_source/**/*_preview.*
+assets_source/**/processed/
+
+# Archived upstream downloads and raw source art; keep extracted/curated runtime
+# assets in lobby/static/assets for users who only want to download and play.
+assets_source/third_party/raw/
+assets_source/characters/**/maze2d/raw/
+assets_source/characters/**/maze2d/review*/
+assets_source/characters/**/*candidate*.png
+assets_source/characters/**/processed*/
+生成素材/
+迷宫项目房间素材/

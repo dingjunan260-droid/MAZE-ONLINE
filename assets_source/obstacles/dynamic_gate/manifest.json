@@ -1,0 +1,55 @@
+{
+  "id": "dynamic_gate",
+  "display_name": "联动机关门",
+  "display_name_en": "Dynamic Gate",
+  "category": "switch_gate",
+  "theme": ["forest_ruins", "classic"],
+  "description": "需要条件触发、按钮激活或机关解锁的门。打开时分段滑开，具备强烈的"解锁感"。后续可接入 Azure_Vault 技能互动。",
+  "version": "1.0.0",
+  "states": [
+    {
+      "id": "locked",
+      "name": "锁定",
+      "description": "石门闭合，中央锁芯暗，机关插槽不可用",
+      "frame_color": "#8b7b6b",
+      "core_color": "#4a3728",
+      "effect": null
+    },
+    {
+      "id": "activating",
+      "name": "解锁中",
+      "description": "锁芯发光旋转，符文槽亮起，解锁光线沿门缝游走",
+      "frame_color": "#c49a4a",
+      "core_color": "#f5c842",
+      "effect": "解锁光线+符文逐一亮起",
+      "duration_ms": 600
+    },
+    {
+      "id": "open",
+      "name": "开启",
+      "description": "门体分段向两侧滑开，中心能量场稳定通透",
+      "frame_color": "#a09080",
+      "core_color": "#4ecdc4",
+      "effect": "分段滑动+中心能量场",
+      "duration_ms": 400
+    },
+    {
+      "id": "closing",
+      "name": "关闭中",
+      "description": "门体逆向滑动合拢，能量场收缩熄灭",
+      "frame_color": "#a09080→#8b7b6b",
+      "core_color": "#4ecdc4→#4a3728",
+      "effect": "能量场收缩+滑动合拢",
+      "duration_ms": 500
+    }
+  ],
+  "skill_interaction": ["azure_vault"],
+  "art_status": "concept_pending",
+  "runtime_status": "pending",
+  "prototype_assets": { "path": "prototype/", "states": {}, "note": "待制作四态 SVG 原型 + 解锁光线特效 + 分段滑动分解" },
+  "design_reference": null,
+  "design_prompt_zh": "一张专业游戏设定板，主题为"联动机关门（Dynamic Gate）"。用于迷宫中的条件触发门。画面包含正视图、侧视图、45度视角、迷宫俯视斜45度视图；状态展示 locked、activating、open、closing；显示门体结构、机关锁芯、符文插槽；材质为石材、铜金属、发光机关核心；附带特效小样，如解锁光线、开门分段滑动提示。白底、生产级图纸风格。",
+  "design_prompt_en": "A professional game production design sheet for a \"Dynamic Gate\", a condition-triggered door used in a maze game. Include front, side, and 45-degree views plus a top-down isometric maze-view version. Show states for locked, activating, open, and closing. Emphasize the lock core, mechanism socket, and segmented opening structure. Use materials such as stone, bronze metal, and glowing runic energy. Add small FX examples like unlocking light and segmented sliding movement. Clean white technical sheet layout.",
+  "created_at": "2026-06-22",
+  "updated_at": "2026-06-22T18:00"
+}

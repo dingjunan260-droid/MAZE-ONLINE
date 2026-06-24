@@ -1,0 +1,49 @@
+{
+  "id": "goal_gate",
+  "display_name": "终点入口门",
+  "display_name_en": "Goal Gate",
+  "category": "goal",
+  "theme": ["classic", "starlight", "dream_labyrinth"],
+  "description": "迷宫关卡出口与胜利触发点，必须具有强烈仪式感和辨识度，与普通门绝不混淆。已有基础渲染和服务端 win 检测。",
+  "version": "1.0.0",
+  "states": [
+    {
+      "id": "locked",
+      "name": "锁定",
+      "description": "石灰色门框+十字锁链+金银锁头",
+      "frame_color": "#8b7b6b",
+      "effect": "锁链+锁头"
+    },
+    {
+      "id": "ready",
+      "name": "就绪",
+      "description": "锁链消失，门框金边，环形星光粒子旋转",
+      "frame_color": "#c49a4a",
+      "effect": "环形星光旋转",
+      "particles": ["#4ecdc4", "#f5c842"]
+    },
+    {
+      "id": "activated",
+      "name": "激活",
+      "description": "金边扩散光环+白光溢出+粒子加速",
+      "frame_color": "#c49a4a→#fff",
+      "effect": "扩散光环"
+    },
+    {
+      "id": "victory",
+      "name": "胜利",
+      "description": "全屏光柱/星光碎片/胜利文字",
+      "frame_color": "#fff",
+      "effect": "上升光柱+碎片散开"
+    }
+  ],
+  "skill_interaction": [],
+  "art_status": "concept_ready",
+  "runtime_status": "active",
+  "prototype_assets": { "path": "prototype/", "states": {}, "note": "待制作四态 SVG 原型 + 胜利激活序列" },
+  "design_reference": null,
+  "design_prompt_zh": "一张专业游戏设定板，主题为"终点入口门（Goal Gate）"。这是迷宫关卡的出口与胜利门。画面包含正视图、侧视图、45度视角、迷宫俯视斜45度小图和 Room View 小图；状态包括 locked、ready、activated、victory；门体应具有强烈的终点感和仪式感，带发光门框、中心能量场或传送面；请附带胜利时的激活动画小样和材质配色板。白底、生产级技术图纸风格。",
+  "design_prompt_en": "A professional game production design sheet for a \"Goal Gate\", the exit and victory gate of a maze level. Include front, side, 45-degree views, a top-down isometric gameplay vignette, and a room-view vignette. Show states for locked, ready, activated, and victory. The gate should have a strong end-goal presence, with a glowing frame and a central portal or energy field. Include a small victory FX sequence and a material palette. White background, organized production-sheet layout.",
+  "created_at": "2026-06-22",
+  "updated_at": "2026-06-22T18:00"
+}

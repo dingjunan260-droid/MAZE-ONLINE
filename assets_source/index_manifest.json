@@ -1,0 +1,161 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-06-22",
+  "description": "MazeOnline 资产库存根索引。运行时目录（runtime/）暂时留空；概念图仅供设计参考。",
+  "characters": {
+    "aria": {
+      "display_name": "Aria",
+      "display_name_zh": "艾莉亚",
+      "archetype": "explorer",
+      "gender": "female",
+      "skill_id": "steady_step",
+      "art_status": "concept_pending",
+      "source_alias": "default_female"
+    },
+    "orin": {
+      "display_name": "Orin",
+      "display_name_zh": "奥瑞恩",
+      "archetype": "explorer",
+      "gender": "male",
+      "skill_id": "steady_step",
+      "art_status": "concept_pending",
+      "source_alias": "default_male"
+    },
+    "kael": {
+      "display_name": "Kael",
+      "display_name_zh": "凯尔",
+      "archetype": "explorer",
+      "gender": "male",
+      "skill_id": null,
+      "art_status": "concept_pending"
+    },
+    "nyra": {
+      "display_name": "Nyra",
+      "display_name_zh": "奈拉",
+      "archetype": "explorer",
+      "gender": "female",
+      "skill_id": null,
+      "art_status": "concept_pending"
+    },
+    "cyrus": {
+      "display_name": "Cyrus",
+      "display_name_zh": "赛勒斯",
+      "archetype": "explorer",
+      "gender": "male",
+      "skill_id": null,
+      "art_status": "concept_pending"
+    },
+    "selene": {
+      "display_name": "Selene",
+      "display_name_zh": "塞琳",
+      "archetype": "explorer",
+      "gender": "female",
+      "skill_id": null,
+      "art_status": "concept_pending"
+    },
+    "riven": {
+      "display_name": "Riven",
+      "display_name_zh": "瑞文",
+      "archetype": "explorer",
+      "gender": "male",
+      "skill_id": null,
+      "art_status": "concept_pending"
+    },
+    "aeris": {
+      "display_name": "Aeris",
+      "display_name_zh": "艾瑞丝",
+      "archetype": "explorer",
+      "gender": "female",
+      "skill_id": null,
+      "art_status": "concept_pending"
+    }
+  },
+  "obstacles": {
+    "patrol_gate": {
+      "display_name": "巡航石门",
+      "category": "moving_obstacle",
+      "theme": ["classic", "maze_garden"],
+      "states": ["idle", "warning", "move_h", "move_v", "blocked_hit"],
+      "skill_interaction": [],
+      "art_status": "concept_ready",
+      "runtime_status": "pending"
+    },
+    "timer_wall": {
+      "display_name": "计时光墙",
+      "category": "timed_barrier",
+      "theme": ["classic", "starlight"],
+      "states": ["visible", "fading_out", "hidden", "fading_in"],
+      "skill_interaction": [],
+      "art_status": "concept_ready",
+      "runtime_status": "active"
+    },
+    "goal_gate": {
+      "display_name": "终点入口门",
+      "category": "goal",
+      "theme": ["classic", "starlight", "dream_labyrinth"],
+      "states": ["locked", "ready", "activated", "victory"],
+      "skill_interaction": [],
+      "art_status": "concept_ready",
+      "runtime_status": "active"
+    },
+    "dynamic_gate": {
+      "display_name": "联动机关门",
+      "category": "switch_gate",
+      "theme": ["forest_ruins", "classic"],
+      "states": ["locked", "activating", "open", "closing"],
+      "skill_interaction": ["azure_vault"],
+      "art_status": "concept_pending",
+      "runtime_status": "pending"
+    },
+    "dream_veil": {
+      "display_name": "梦境薄幕",
+      "category": "dream_barrier",
+      "theme": ["dream_labyrinth"],
+      "states": ["idle", "pulse", "passable", "sealed"],
+      "skill_interaction": ["shadow_slip"],
+      "art_status": "concept_pending",
+      "runtime_status": "pending"
+    },
+    "one_way_hidden_wall": {
+      "display_name": "单向隐藏墙",
+      "category": "hidden_wall",
+      "theme": ["dream_labyrinth", "forest_ruins"],
+      "states": ["concealed", "hinted", "revealed", "passable"],
+      "skill_interaction": ["constellation_scan"],
+      "art_status": "concept_pending",
+      "runtime_status": "pending"
+    },
+    "trap_mechanism": {
+      "display_name": "机关陷阱",
+      "category": "trap",
+      "theme": ["classic", "forest_ruins", "dream_labyrinth"],
+      "states": ["idle", "armed", "triggered", "cooldown"],
+      "skill_interaction": ["steady_step"],
+      "art_status": "concept_pending",
+      "runtime_status": "pending"
+    }
+  },
+  "scenes": {
+    "lobby": {
+      "display_name": "大厅场景",
+      "theme_variants": ["classic", "dawn-garden", "sunset-town", "forest-ruins", "starlight", "snow-minimal"],
+      "art_status": "concept_pending"
+    },
+    "maze_normal": {
+      "display_name": "标准迷宫",
+      "art_status": "concept_pending"
+    },
+    "maze_dream": {
+      "display_name": "梦境迷宫",
+      "art_status": "concept_pending"
+    },
+    "maze_night": {
+      "display_name": "暗夜迷宫",
+      "art_status": "concept_pending"
+    }
+  },
+  "runtime": {
+    "status": "empty",
+    "note": "运行时目录暂时留空。概念设计板仅作为设计说明书和美术母板使用，不作为可运行精灵或 Three.js 贴图。"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "slots": ["head", "face", "back", "badge", "body_fx", "foot_fx"],
+  "items": {
+    "founder_badge": {
+      "display_name": "Founder Badge",
+      "slot": "badge",
+      "compatible_characters": ["*"],
+      "asset": null,
+      "status": "placeholder"
+    },
+    "aria_trail_placeholder": {
+      "display_name": "Aria Trail Placeholder",
+      "slot": "foot_fx",
+      "compatible_characters": ["aria"],
+      "asset": null,
+      "status": "placeholder"
+    }
+  }
+}
+

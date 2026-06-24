@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "default_character_id": "aria",
+  "aliases": {
+    "default_female": "aria",
+    "default_male": "orin",
+    "default": "aria"
+  },
+  "characters": {
+    "aria": {
+      "display_name": "Aria",
+      "display_name_zh": "艾莉亚",
+      "archetype": "explorer",
+      "status": "mvp_ready",
+      "avatar": {
+        "asset": "aria/avatar.webp",
+        "fallback": "legacy:default_female"
+      },
+      "maze2d": {
+        "atlas": "aria/maze2d/maze_8dir.webp",
+        "animation": "aria/maze2d/maze_8dir.json",
+        "states": ["idle", "walk"],
+        "fallback": "default_female/maze2d/maze_8dir.webp"
+      },
+      "skill": {
+        "id": "steady_step",
+        "cooldown_sec": 0,
+        "parameters": {}
+      },
+      "lobby": {
+        "sprite": null,
+        "animation": null,
+        "fallback": "legacy:default_female"
+      },
+      "roomview": {
+        "asset": null,
+        "fallback": "maze2d"
+      }
+    },
+    "orin": {
+      "display_name": "Orin",
+      "display_name_zh": "奥瑞恩",
+      "archetype": "explorer",
+      "status": "mvp_ready",
+      "avatar": {"asset": "orin/avatar.webp", "fallback": "aria"},
+      "maze2d": {"atlas": "orin/maze2d/maze_8dir.png", "animation": "orin/maze2d/maze_8dir.json", "states": ["idle", "walk"], "fallback": "aria"},
+      "skill": {"id": "steady_step", "cooldown_sec": 0, "parameters": {}},
+      "lobby": {"sprite": "orin/maze2d/maze_8dir.png", "animation": "orin/maze2d/maze_8dir.json", "fallback": "aria"},
+      "roomview": {"asset": "orin/avatar.webp", "fallback": "maze2d"}
+    },
+    "shadow_female": {
+      "display_name": "Nyra",
+      "display_name_zh": "尼拉",
+      "archetype": "shadow",
+      "status": "placeholder",
+      "avatar": {"asset": "shadow_female/avatar.webp", "fallback": "aria"},
+      "maze2d": {"atlas": "shadow_female/maze2d/maze_8dir.png", "animation": "shadow_female/maze2d/maze_8dir.json", "states": ["idle", "walk"], "fallback": "aria"},
+      "skill": {"id": "shadow_step", "cooldown_sec": 0, "parameters": {}},
+      "lobby": {"sprite": "shadow_female/maze2d/maze_8dir.png", "animation": "shadow_female/maze2d/maze_8dir.json", "fallback": "aria"},
+      "roomview": {"asset": "shadow_female/avatar.webp", "fallback": "maze2d"}
+    },
+    "shadow_male": {
+      "display_name": "Kael",
+      "display_name_zh": "凯尔",
+      "archetype": "shadow",
+      "status": "placeholder",
+      "avatar": {"asset": "shadow_male/avatar.webp", "fallback": "aria"},
+      "maze2d": {"atlas": "shadow_male/maze2d/maze_8dir.png", "animation": "shadow_male/maze2d/maze_8dir.json", "states": ["idle", "walk"], "fallback": "aria"},
+      "skill": {"id": "shadow_step", "cooldown_sec": 0, "parameters": {}},
+      "lobby": {"sprite": "shadow_male/maze2d/maze_8dir.png", "animation": "shadow_male/maze2d/maze_8dir.json", "fallback": "aria"},
+      "roomview": {"asset": "shadow_male/avatar.webp", "fallback": "maze2d"}
+    },
+    "starlight_female": {
+      "display_name": "Selene",
+      "display_name_zh": "塞琳",
+      "archetype": "starlight",
+      "status": "placeholder",
+      "avatar": {"asset": "starlight_female/avatar.webp", "fallback": "aria"},
+      "maze2d": {"atlas": "starlight_female/maze2d/maze_8dir.png", "animation": "starlight_female/maze2d/maze_8dir.json", "states": ["idle", "walk"], "fallback": "aria"},
+      "skill": {"id": "starlight_guide", "cooldown_sec": 0, "parameters": {}},
+      "lobby": {"sprite": "starlight_female/maze2d/maze_8dir.png", "animation": "starlight_female/maze2d/maze_8dir.json", "fallback": "aria"},
+      "roomview": {"asset": "starlight_female/avatar.webp", "fallback": "maze2d"}
+    },
+    "starlight_male": {
+      "display_name": "Cyrus",
+      "display_name_zh": "塞勒斯",
+      "archetype": "starlight",
+      "status": "placeholder",
+      "avatar": {"asset": "starlight_male/avatar.webp", "fallback": "aria"},
+      "maze2d": {"atlas": "starlight_male/maze2d/maze_8dir.png", "animation": "starlight_male/maze2d/maze_8dir.json", "states": ["idle", "walk"], "fallback": "aria"},
+      "skill": {"id": "starlight_guide", "cooldown_sec": 0, "parameters": {}},
+      "lobby": {"sprite": "starlight_male/maze2d/maze_8dir.png", "animation": "starlight_male/maze2d/maze_8dir.json", "fallback": "aria"},
+      "roomview": {"asset": "starlight_male/avatar.webp", "fallback": "maze2d"}
+    },
+    "flame_female": {
+      "display_name": "Aeris",
+      "display_name_zh": "艾丽丝",
+      "archetype": "flame",
+      "status": "placeholder",
+      "avatar": {"asset": "flame_female/avatar.webp", "fallback": "aria"},
+      "maze2d": {"atlas": "flame_female/maze2d/maze_8dir.png", "animation": "flame_female/maze2d/maze_8dir.json", "states": ["idle", "walk"], "fallback": "aria"},
+      "skill": {"id": "swift_wind", "cooldown_sec": 0, "parameters": {}},
+      "lobby": {"sprite": "flame_female/maze2d/maze_8dir.png", "animation": "flame_female/maze2d/maze_8dir.json", "fallback": "aria"},
+      "roomview": {"asset": "flame_female/avatar.webp", "fallback": "maze2d"}
+    },
+    "flame_male": {
+      "display_name": "Riven",
+      "display_name_zh": "里文",
+      "archetype": "flame",
+      "status": "placeholder",
+      "avatar": {"asset": "flame_male/avatar.webp", "fallback": "aria"},
+      "maze2d": {"atlas": "flame_male/maze2d/maze_8dir.png", "animation": "flame_male/maze2d/maze_8dir.json", "states": ["idle", "walk"], "fallback": "aria"},
+      "skill": {"id": "swift_wind", "cooldown_sec": 0, "parameters": {}},
+      "lobby": {"sprite": "flame_male/maze2d/maze_8dir.png", "animation": "flame_male/maze2d/maze_8dir.json", "fallback": "aria"},
+      "roomview": {"asset": "flame_male/avatar.webp", "fallback": "maze2d"}
+    }
+  }
+}

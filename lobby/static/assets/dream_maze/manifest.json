@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "asset_type": "dream_maze_low_poly_models",
+  "assets": {
+    "path_block": {
+      "file": "block-grass.glb",
+      "source": "Kenney Platformer Kit",
+      "license": "CC0-1.0",
+      "sha256": "8cd2f9ec083b2b7cfe89d95c53ef8adf369d1e5e6adf125f063122d4998c336f"
+    },
+    "moving_block": {
+      "file": "block-moving-blue.glb",
+      "source": "Kenney Platformer Kit",
+      "license": "CC0-1.0",
+      "sha256": "4d6d946e31bcda0f4644ca7c1f2d7325c05db835c3ee072153380b37035bfaf7"
+    },
+    "tower": {
+      "file": "tower.glb",
+      "source": "Quaternius Ultimate Platformer Pack",
+      "license": "CC0-1.0",
+      "sha256": "fb6985609c3ef0ac47b77306d90065e75f31e2f0a985ea475c1aca7f28b8a37d"
+    },
+    "small_bridge": {
+      "file": "small_bridge.glb",
+      "source": "Quaternius Ultimate Platformer Pack",
+      "license": "CC0-1.0",
+      "sha256": "055ec4fa6c401f655641894ee4b0bd360c28b7907bc00183ef3b1eabd6fc0890"
+    },
+    "goal_flag": {
+      "file": "goal_flag.glb",
+      "source": "Quaternius Ultimate Platformer Pack",
+      "license": "CC0-1.0",
+      "sha256": "ad70e2772ca80b8463f2fc5474364d0d214abe90a1cc7dadc3c00d0d69f5ea45"
+    },
+    "rock": {
+      "file": "rock.glb",
+      "source": "Quaternius Ultimate Platformer Pack",
+      "license": "CC0-1.0",
+      "sha256": "550e4dc1271188e7a54f1d076189ed3aa2f4248d7b0872e121c8d42e4c41112b"
+    },
+    "cloud": {
+      "file": "cloud.glb",
+      "source": "Quaternius Ultimate Platformer Pack",
+      "license": "CC0-1.0",
+      "sha256": "682902c5c8fe3f922d0b65056234a611842cffc608c27383b73a18741d8a36b7"
+    }
+  },
+  "support_assets": [
+    {
+      "file": "Textures/colormap.png",
+      "sha256": "439dfcac935cfd75dc16f28333a4c8284fffcc4b24f857c61cfb4c8a964a15bd"
+    }
+  ],
+  "notes": "Selected runtime subset only; source archives remain unchanged."
+}

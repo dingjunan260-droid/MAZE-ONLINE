@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180">
+  <defs>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e8c7a"/><stop offset="100%" stop-color="#7a6b5d"/>
+    </linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c49a4a"/><stop offset="50%" stop-color="#a07830"/>
+      <stop offset="100%" stop-color="#7a5a20"/>
+    </linearGradient>
+    <radialGradient id="glowMoving" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#f06060" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#e04040" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- ===== VERTICAL MOTION TRAILS (above gate) ===== -->
+  <!-- trail 1: far (top) -->
+  <rect x="16" y="0" width="20" height="18" rx="3" fill="#9e8c7a" opacity="0.07"/>
+  <rect x="84" y="0" width="20" height="18" rx="3" fill="#9e8c7a" opacity="0.07"/>
+  <rect x="10" y="0" width="100" height="10" rx="2" fill="#c49a4a" opacity="0.05"/>
+  <circle cx="60" cy="10" r="5" fill="#f06060" opacity="0.05"/>
+
+  <!-- trail 2: mid -->
+  <rect x="16" y="12" width="20" height="20" rx="3" fill="#9e8c7a" opacity="0.13"/>
+  <rect x="84" y="12" width="20" height="20" rx="3" fill="#9e8c7a" opacity="0.13"/>
+  <rect x="10" y="12" width="100" height="12" rx="2" fill="#c49a4a" opacity="0.09"/>
+  <circle cx="60" cy="23" r="6" fill="#f06060" opacity="0.10"/>
+
+  <!-- trail 3: near -->
+  <rect x="16" y="30" width="20" height="22" rx="3" fill="#9e8c7a" opacity="0.20"/>
+  <rect x="84" y="30" width="20" height="22" rx="3" fill="#9e8c7a" opacity="0.20"/>
+  <rect x="10" y="26" width="100" height="14" rx="2" fill="#c49a4a" opacity="0.14"/>
+  <circle cx="60" cy="40" r="7" fill="#f06060" opacity="0.18"/>
+
+  <!-- ===== ACTUAL GATE (shifted down — moving ↓) ===== -->
+  <!-- floor shadow -->
+  <ellipse cx="60" cy="170" rx="42" ry="8" fill="#4a3728" opacity="0.14"/>
+
+  <!-- left pillar -->
+  <rect x="16" y="48" width="20" height="115" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+  <rect x="20" y="53" width="12" height="5" rx="1" fill="#b0a090" opacity="0.5"/>
+  <rect x="20" y="150" width="12" height="5" rx="1" fill="#6b5b4d" opacity="0.3"/>
+
+  <!-- right pillar -->
+  <rect x="84" y="48" width="20" height="115" rx="4" fill="url(#stone)" stroke="#6b5b4d" stroke-width="1.5"/>
+  <rect x="88" y="53" width="12" height="5" rx="1" fill="#b0a090" opacity="0.5"/>
+  <rect x="88" y="150" width="12" height="5" rx="1" fill="#6b5b4d" opacity="0.3"/>
+
+  <!-- bronze lintel -->
+  <rect x="10" y="40" width="100" height="16" rx="3" fill="url(#bronze)" stroke="#7a5a20" stroke-width="1"/>
+
+  <!-- moving core (red, shifted down) -->
+  <circle cx="60" cy="108" r="22" fill="url(#glowMoving)" opacity="0.5"/>
+  <circle cx="60" cy="108" r="9" fill="#f06060" filter="url(#softglow)"/>
+  <circle cx="60" cy="108" r="4.5" fill="#fff" opacity="0.85"/>
+
+  <!-- outer ring -->
+  <circle cx="60" cy="108" r="16" fill="none" stroke="#f06060" stroke-width="1.5" opacity="0.45"/>
+
+  <!-- direction arrow -->
+  <polygon points="54,175 60,174 66,175 60,178" fill="#f06060" opacity="0.5"/>
+
+  <!-- speed indicator -->
+  <text x="60" y="178" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7" fill="#e04040" font-weight="600">↓ 1 cell/s</text>
+</svg>
